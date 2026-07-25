@@ -1,14 +1,15 @@
 // Builds a fully self-contained dist/index.html:
-// inlines Thunder (base64), GSAP + ScrollTrigger + Lenis (from node_modules),
-// compressed images (sharp -> webp base64), and one video (base64).
-import { readFile, writeFile, mkdir } from 'node:fs/promises'
+// inlines Thunder + Instrument Sans (base64), GSAP + ScrollTrigger + Lenis,
+// sharp-compressed webp images, an ffmpeg-compressed video, and the FAISAL.svg wordmark.
+import { readFile, writeFile, mkdir, rm } from 'node:fs/promises'
 import { fileURLToPath } from 'node:url'
+import { execFileSync } from 'node:child_process'
 import path from 'node:path'
 import sharp from 'sharp'
+import ffmpegPath from 'ffmpeg-static'
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..')
 const p = (...s) => path.join(root, ...s)
-
 const b64 = (buf) => buf.toString('base64')
 const readB64 = async (rel) => b64(await readFile(p(rel)))
 
@@ -20,21 +21,17 @@ const THUNDER = [
   ['Thunder-SemiBoldLC.ttf', 600],
   ['Thunder-MediumLC.ttf', 500],
 ]
-// Geist is used ONLY for UI chrome (buttons, nav, small labels) — Thunder is too heavy there.
-const GEIST = [
-  ['Geist-Regular.woff2', 400],
-  ['Geist-Medium.woff2', 500],
-  ['Geist-SemiBold.woff2', 600],
-]
+// Instrument Sans — the secondary/UI face (buttons, nav, labels).
+const INSTRUMENT = [400, 500, 600, 700]
 async function fontFaces() {
   let css = ''
   for (const [file, weight] of THUNDER) {
     const data = await readB64(`src/fonts/thunder/${file}`)
     css += `@font-face{font-family:"Thunder";font-style:normal;font-weight:${weight};font-display:swap;src:url(data:font/ttf;base64,${data}) format("truetype")}\n`
   }
-  for (const [file, weight] of GEIST) {
-    const data = await readB64(`node_modules/geist/dist/fonts/geist-sans/${file}`)
-    css += `@font-face{font-family:"Geist";font-style:normal;font-weight:${weight};font-display:swap;src:url(data:font/woff2;base64,${data}) format("woff2")}\n`
+  for (const w of INSTRUMENT) {
+    const data = await readB64(`node_modules/@fontsource/instrument-sans/files/instrument-sans-latin-${w}-normal.woff2`)
+    css += `@font-face{font-family:"Instrument Sans";font-style:normal;font-weight:${w};font-display:swap;src:url(data:font/woff2;base64,${data}) format("woff2")}\n`
   }
   return css
 }
@@ -53,7 +50,6 @@ async function buildMedia() {
   media.p3 = await img(`${IMG}/b0cdb2d617f836e042049ea082b3a1e0.jpg`, 1500, 64)
   media.p4 = await img(`${IMG}/f1e65886b5a42470225d89bc36a943e5.jpg`, 1700, 64)
 
-  // one image per service (shown on hover) — represents work done in that niche
   const svcFiles = [
     '6666430b02d09c107431bb83d90c2955.jpg', '98be2b43b7b1ab1d428bd2735262ab49.jpg',
     '2828851645a082388683aff322f2e012.jpg', 'b6fb0943ed64bdb431df114453750d37.jpg',
@@ -62,7 +58,6 @@ async function buildMedia() {
   media.svc = []
   for (const f of svcFiles) media.svc.push(await img(`${IMG}/${f}`, 900, 64))
 
-  // testimonial author photos
   const testiFiles = [
     '642bc1cafe8a196fec5c20140ee137b4.jpg', '9f3f2b5b9cf7327757193409e89fe807.jpg',
     'a38cd4e93e0792b88f15e431aa4f56d7.jpg',
@@ -70,7 +65,6 @@ async function buildMedia() {
   media.testi = []
   for (const f of testiFiles) media.testi.push(await img(`${IMG}/${f}`, 1100, 66))
 
-  // hero image trail
   const trailFiles = [
     '05e7a9cfe3eb98860e28b61adcc35eea.jpg', '1119f0d0b55fe08b6c91303940c58c45.jpg',
     'b3d534dec359d44e4b9405d94c514d68.jpg', '6666430b02d09c107431bb83d90c2955.jpg',
@@ -81,14 +75,23 @@ async function buildMedia() {
   media.trail = []
   for (const f of trailFiles) media.trail.push(await img(`${IMG}/${f}`, 540, 60))
 
-  // one live video (smallest file, no ffmpeg available)
-  const vid = await readB64('public/videos/gladiator.mp4')
-  media.feral = `data:video/mp4;base64,${vid}`
+  // compress the video (no audio, 900px wide, web-optimised) so the page stays light
+  const tmp = p('dist/_feral.mp4')
+  await mkdir(p('dist'), { recursive: true })
+  execFileSync(ffmpegPath, [
+    '-y', '-i', p('public/videos/gladiator.mp4'),
+    '-an', '-vf', 'scale=900:-2', '-c:v', 'libx264', '-crf', '30',
+    '-preset', 'veryfast', '-movflags', '+faststart', tmp,
+  ], { stdio: 'ignore' })
+  media.feral = `data:video/mp4;base64,${await readB64('dist/_feral.mp4')}`
+  await rm(tmp, { force: true })
   return media
 }
 
 async function main() {
   let html = await readFile(p('artifact/template.html'), 'utf8')
+  let nameSvg = await readFile(p('public/images/FAISAL.svg'), 'utf8')
+  nameSvg = nameSvg.replace(/\swidth="\d+"/, '').replace(/\sheight="\d+"/, '') // let CSS size it
 
   const [fonts, media, gsap, st, lenis] = await Promise.all([
     fontFaces(),
@@ -98,8 +101,9 @@ async function main() {
     readFile(p('node_modules/lenis/dist/lenis.min.js'), 'utf8'),
   ])
 
-  html = html.replace('/*__FONTS__*/', fonts)
-  html = html.replace('/*__MEDIA__*/{}', JSON.stringify(media))
+  html = html.replace('/*__FONTS__*/', () => fonts)
+  html = html.replace('<!--__NAME_SVG__-->', () => nameSvg)
+  html = html.replace('/*__MEDIA__*/{}', () => JSON.stringify(media))
   html = html.replace('/*__LENIS__*/', () => lenis)
   html = html.replace('/*__GSAP__*/', () => gsap)
   html = html.replace('/*__SCROLLTRIGGER__*/', () => st)
@@ -109,7 +113,7 @@ async function main() {
 
   const bytes = Buffer.byteLength(html, 'utf8')
   console.log(`dist/index.html written: ${(bytes / 1024 / 1024).toFixed(2)} MB`)
-  console.log(`trail images: ${media.trail.length}, video: ${(media.feral.length / 1024 / 1024).toFixed(2)} MB (base64)`)
+  console.log(`video: ${(media.feral.length / 1024 / 1024).toFixed(2)} MB (base64)`)
 }
 
 main().catch((e) => { console.error(e); process.exit(1) })
