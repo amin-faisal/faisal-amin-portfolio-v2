@@ -21,18 +21,15 @@ const THUNDER = [
   ['Thunder-SemiBoldLC.ttf', 600],
   ['Thunder-MediumLC.ttf', 500],
 ]
-// Instrument Sans — the secondary/UI face (buttons, nav, labels).
-const INSTRUMENT = [400, 500, 600, 700]
 async function fontFaces() {
   let css = ''
   for (const [file, weight] of THUNDER) {
     const data = await readB64(`src/fonts/thunder/${file}`)
     css += `@font-face{font-family:"Thunder";font-style:normal;font-weight:${weight};font-display:swap;src:url(data:font/ttf;base64,${data}) format("truetype")}\n`
   }
-  for (const w of INSTRUMENT) {
-    const data = await readB64(`node_modules/@fontsource/instrument-sans/files/instrument-sans-latin-${w}-normal.woff2`)
-    css += `@font-face{font-family:"Instrument Sans";font-style:normal;font-weight:${w};font-display:swap;src:url(data:font/woff2;base64,${data}) format("woff2")}\n`
-  }
+  // Bebas Neue — the secondary/UI face (nav, buttons, labels, tags). Single weight.
+  const bebas = await readB64('node_modules/@fontsource/bebas-neue/files/bebas-neue-latin-400-normal.woff2')
+  css += `@font-face{font-family:"Bebas Neue";font-style:normal;font-weight:400;font-display:swap;src:url(data:font/woff2;base64,${bebas}) format("woff2")}\n`
   return css
 }
 
