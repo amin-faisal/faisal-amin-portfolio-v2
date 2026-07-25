@@ -1,0 +1,556 @@
+<style>
+  /*__FONTS__*/
+
+  :root{
+    --paper:#ECE7DD;
+    --paper-2:#E3DDD0;
+    --ink:#17130E;
+    --ink-2:#4A4238;
+    --accent:#C6401A;
+    --accent-deep:#8F2B0E;
+    --line:rgba(23,19,14,.16);
+    --gutter:20px;
+  }
+
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{background:var(--paper);-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;overflow-x:hidden}
+  body{
+    background:var(--paper);
+    color:var(--ink);
+    font-family:"Thunder",Arial,sans-serif;
+    text-transform:uppercase;
+    overflow-x:hidden;
+    cursor:none;
+  }
+  ::selection{background:var(--accent);color:var(--paper)}
+  a{color:inherit;text-decoration:none}
+  img,video{display:block;max-width:100%}
+  button,input,textarea{font-family:inherit;text-transform:uppercase;color:inherit}
+
+  /* ---- type scale (min 24px) ---- */
+  .mega{font-weight:900;line-height:.82;letter-spacing:-.01em;text-wrap:balance;font-size:clamp(72px,16.5vw,240px)}
+  .h1{font-weight:900;line-height:.84;letter-spacing:-.01em;text-wrap:balance;font-size:clamp(56px,11vw,168px)}
+  .h2{font-weight:800;line-height:.86;letter-spacing:-.01em;font-size:clamp(44px,7vw,116px)}
+  .h3{font-weight:800;line-height:.9;font-size:clamp(32px,4vw,64px)}
+  .lead{font-weight:600;line-height:1.02;font-size:clamp(28px,3.4vw,52px)}
+  .body{font-weight:500;line-height:1.08;font-size:clamp(24px,1.7vw,30px)}
+  .tag{font-weight:700;font-size:24px;letter-spacing:.06em}
+  .num{font-variant-numeric:tabular-nums;font-feature-settings:"tnum"}
+
+  .accent{color:var(--accent)}
+  .stroke{-webkit-text-stroke:2px var(--ink);color:transparent}
+
+  main{width:100%}
+  section{padding:0 var(--gutter)}
+  .rule{height:2px;background:var(--ink);width:100%}
+  .rule-thin{height:1px;background:var(--line);width:100%}
+
+  /* ---- top bar ---- */
+  .bar{position:fixed;top:0;left:0;right:0;z-index:40;display:flex;align-items:center;justify-content:space-between;
+    padding:16px var(--gutter);mix-blend-mode:normal}
+  .bar .brand{font-weight:900;font-size:28px;letter-spacing:-.01em}
+  .bar nav{display:flex;gap:28px;font-weight:700;font-size:24px}
+  .bar nav a{position:relative}
+  .bar nav a::after{content:"";position:absolute;left:0;bottom:-4px;width:0;height:3px;background:var(--accent);transition:width .3s}
+  .bar nav a:hover::after{width:100%}
+  @media(max-width:720px){.bar nav{display:none}}
+
+  /* ---- hero ---- */
+  .hero{min-height:100svh;display:flex;flex-direction:column;justify-content:flex-end;padding-top:96px;padding-bottom:24px;position:relative}
+  .hero-top{position:absolute;left:var(--gutter);right:var(--gutter);top:clamp(120px,17vh,220px)}
+  .hero-headline{position:relative;z-index:3}
+  .hero-figure{position:absolute;z-index:1;top:0;right:0;width:min(46vw,720px);height:100%;overflow:hidden}
+  .hero-figure img{width:100%;height:100%;object-fit:cover;filter:grayscale(1) contrast(1.05)}
+  .hero-figure::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,var(--paper),transparent 30%),linear-gradient(0deg,var(--paper),transparent 24%)}
+  .hero-foot{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap;position:relative;z-index:3;margin-top:32px}
+  .hero-foot .body{max-width:38ch}
+  @media(max-width:720px){.hero-figure{width:74vw;opacity:.45}}
+
+  /* ---- generic section head ---- */
+  .band{padding-top:clamp(80px,12vh,180px);padding-bottom:clamp(80px,12vh,180px)}
+  .band-title{display:flex;justify-content:space-between;align-items:baseline;gap:24px;flex-wrap:wrap}
+  .band-title .idx{font-weight:700;font-size:24px;color:var(--accent)}
+
+  /* ---- approach ---- */
+  .approach-stmt{margin:clamp(40px,7vh,120px) 0}
+  .principles{display:grid;grid-template-columns:repeat(2,1fr);gap:2px;background:var(--ink);border-top:2px solid var(--ink);border-bottom:2px solid var(--ink)}
+  .principles .cell{background:var(--paper);padding:clamp(28px,3vw,56px) clamp(20px,2.4vw,44px);min-height:38vh;display:flex;flex-direction:column;justify-content:space-between;gap:28px}
+  .principles .cell:hover{background:var(--accent);color:var(--paper)}
+  .principles .cell:hover .accent{color:var(--paper)}
+  .principles .cell h3{font-weight:800;font-size:clamp(30px,3vw,52px);line-height:.92}
+  @media(max-width:720px){.principles{grid-template-columns:1fr}}
+
+  /* ---- services ---- */
+  .svc{border-top:2px solid var(--ink)}
+  .svc-row{display:grid;grid-template-columns:0.9fr 1.4fr 0.5fr;gap:24px;align-items:start;
+    padding:clamp(28px,3.4vw,56px) 0;border-bottom:1px solid var(--line);position:relative;transition:padding-left .35s}
+  .svc-row:hover{padding-left:24px}
+  .svc-row:hover .svc-name{color:var(--accent)}
+  .svc-name{font-weight:900;font-size:clamp(36px,5.4vw,92px);line-height:.86;transition:color .3s}
+  .svc-desc{font-weight:500;font-size:clamp(24px,1.7vw,28px);line-height:1.1;max-width:46ch}
+  .svc-meta{font-weight:700;font-size:24px;text-align:right;color:var(--ink-2)}
+  @media(max-width:900px){.svc-row{grid-template-columns:1fr}.svc-meta{text-align:left}}
+
+  /* ---- work ---- */
+  .work-list{display:flex;flex-direction:column;gap:clamp(60px,9vh,140px)}
+  .proj{position:relative}
+  .proj-frame{position:relative;overflow:hidden;background:var(--paper-2)}
+  .proj-frame img,.proj-frame video{width:100%;height:100%;object-fit:cover;filter:grayscale(1) contrast(1.04);transition:filter .5s,transform .9s cubic-bezier(.2,.8,.2,1)}
+  .proj:hover .proj-frame img,.proj:hover .proj-frame video{filter:grayscale(0) contrast(1.02);transform:scale(1.03)}
+  .proj-head{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap;margin-bottom:20px}
+  .proj-name{font-weight:900;font-size:clamp(48px,9vw,150px);line-height:.82}
+  .proj-tags{display:flex;gap:10px;flex-wrap:wrap}
+  .proj-tags span{border:2px solid var(--ink);padding:6px 14px;font-weight:700;font-size:24px}
+  .proj:hover .proj-tags span{background:var(--ink);color:var(--paper)}
+  .proj-note{font-weight:500;font-size:clamp(24px,1.7vw,28px);line-height:1.08;max-width:44ch;margin-top:18px}
+  /* varied frame sizes */
+  .frame-tall{aspect-ratio:16/12;width:100%}
+  .frame-wide{aspect-ratio:2/1;width:100%}
+  .frame-off{aspect-ratio:4/3;width:72%;margin-left:auto}
+  .frame-mid{aspect-ratio:16/10;width:88%}
+  @media(max-width:720px){.frame-off,.frame-mid{width:100%}}
+  .live-badge{position:absolute;top:16px;left:16px;z-index:2;display:flex;align-items:center;gap:10px;background:var(--accent);color:var(--paper);padding:8px 16px;font-weight:700;font-size:24px}
+  .live-dot{width:12px;height:12px;background:var(--paper);border-radius:0;animation:blink 1.1s steps(1) infinite}
+  @keyframes blink{50%{opacity:.15}}
+
+  /* ---- stats ---- */
+  .stats{background:var(--ink);color:var(--paper)}
+  .stats .band-title .idx{color:var(--accent)}
+  .stat-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:2px;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.14);margin-top:clamp(40px,6vh,90px)}
+  .stat{background:var(--ink);padding:clamp(28px,3vw,56px) clamp(20px,2vw,36px);display:flex;flex-direction:column;gap:16px;min-height:34vh;justify-content:space-between}
+  .stat:hover{background:var(--accent-deep)}
+  .stat-fig{font-weight:900;font-size:clamp(72px,10vw,168px);line-height:.8;color:var(--accent)}
+  .stat:hover .stat-fig{color:var(--paper)}
+  .stat-label{font-weight:600;font-size:clamp(24px,1.6vw,28px);line-height:1.05;max-width:22ch}
+  @media(max-width:900px){.stat-grid{grid-template-columns:1fr}}
+
+  /* ---- contact ---- */
+  .contact{padding-top:clamp(90px,13vh,200px);padding-bottom:clamp(60px,8vh,120px)}
+  .contact-huge{font-weight:900;line-height:.78;letter-spacing:-.02em;font-size:clamp(84px,21vw,340px);text-wrap:balance}
+  .contact-huge a:hover{color:var(--accent)}
+  .contact-grid{display:grid;grid-template-columns:1.1fr 1fr;gap:clamp(40px,6vw,110px);margin-top:clamp(48px,7vh,120px)}
+  @media(max-width:900px){.contact-grid{grid-template-columns:1fr}}
+  .field{display:flex;flex-direction:column;gap:12px;border-bottom:2px solid var(--ink);padding:22px 0}
+  .field label{font-weight:700;font-size:24px;color:var(--ink-2)}
+  .field input,.field textarea{background:transparent;border:none;outline:none;font-weight:700;font-size:clamp(28px,3vw,44px);line-height:1;resize:none}
+  .field input::placeholder,.field textarea::placeholder{color:var(--line)}
+  .field input:focus,.field textarea:focus{color:var(--accent)}
+  .send{margin-top:36px;width:100%;background:var(--ink);color:var(--paper);border:none;padding:clamp(28px,4vw,52px);font-weight:900;
+    font-size:clamp(40px,7vw,110px);line-height:.9;cursor:none;transition:background .25s}
+  .send:hover{background:var(--accent)}
+  .contact-side{display:flex;flex-direction:column;justify-content:space-between;gap:40px}
+  .contact-line{border-top:2px solid var(--ink);padding-top:18px;margin-top:18px}
+  .contact-line .k{font-weight:700;font-size:24px;color:var(--ink-2)}
+  .contact-line .v{font-weight:900;font-size:clamp(34px,4.4vw,68px);line-height:.9;word-break:break-word}
+  .contact-line .v:hover{color:var(--accent)}
+  .form-done{display:none;font-weight:800;font-size:clamp(30px,3.4vw,56px);line-height:.96;color:var(--accent);padding:40px 0}
+
+  /* ---- footer ---- */
+  footer{background:var(--ink);color:var(--paper);margin-top:clamp(40px,6vh,90px);padding:clamp(60px,8vh,120px) var(--gutter) 28px}
+  .foot-brand{font-weight:900;line-height:.8;letter-spacing:-.02em;font-size:clamp(64px,20vw,300px);color:var(--paper)}
+  .foot-brand .reg{color:var(--accent)}
+  .foot-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:32px;margin:clamp(48px,7vh,110px) 0 60px;border-top:1px solid rgba(255,255,255,.2);padding-top:44px}
+  .foot-col h4{font-weight:700;font-size:24px;color:var(--accent);margin-bottom:18px}
+  .foot-col a,.foot-col p{display:block;font-weight:700;font-size:clamp(24px,1.7vw,30px);line-height:1.24;color:var(--paper)}
+  .foot-col a:hover{color:var(--accent)}
+  .foot-bottom{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;font-weight:600;font-size:24px;color:rgba(236,231,221,.6)}
+  @media(max-width:900px){.foot-grid{grid-template-columns:repeat(2,1fr)}}
+
+  /* ---- image-trail cursor ---- */
+  #cursor{position:fixed;top:0;left:0;z-index:60;pointer-events:none;width:22px;height:22px;background:var(--accent);
+    transform:translate(-50%,-50%);mix-blend-mode:normal;transition:width .2s,height .2s}
+  #cursor.big{width:64px;height:64px;background:transparent;border:2px solid var(--accent)}
+  .trail-img{position:fixed;z-index:55;pointer-events:none;width:230px;height:300px;object-fit:cover;filter:grayscale(0);
+    transform:translate(-50%,-50%);will-change:transform,opacity}
+  @media(hover:none){#cursor{display:none}body{cursor:auto}}
+
+  .reveal{opacity:0;transform:translateY(40px)}
+  @media(prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none}#cursor,.trail-img{display:none}body{cursor:auto}}
+</style>
+
+<div id="cursor"></div>
+
+<header class="bar">
+  <a class="brand" href="#top">FAISAL<span class="accent">®</span></a>
+  <nav>
+    <a href="#work">WORK</a>
+    <a href="#services">SERVICES</a>
+    <a href="#stats">COUNT</a>
+    <a href="#contact">CONTACT</a>
+  </nav>
+</header>
+
+<main id="top">
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-figure"><img data-media="hero" alt="Portrait"></div>
+    <div class="hero-top body reveal" style="max-width:40ch">
+      PRODUCT DESIGNER. THREE YEARS DEEP. INDEPENDENT BY CHOICE.
+      I TURN TANGLED, HALF FORMED IDEAS INTO INTERFACES THAT SHIP, SCALE, AND ACTUALLY GET USED.
+    </div>
+    <div class="hero-headline">
+      <h1 class="mega reveal">DESIGN<br>THAT REFUSES<br>TO <span class="accent">BLEND IN.</span></h1>
+    </div>
+    <div class="hero-foot">
+      <div class="body reveal">
+        BASED EVERYWHERE. WORKING WITH FOUNDERS, TEAMS, AND BRANDS WHO WOULD RATHER BE A LANDMARK THAN A TEMPLATE.
+      </div>
+      <a href="#contact" class="tag reveal" style="border:2px solid var(--ink);padding:14px 22px">START A PROJECT</a>
+    </div>
+  </section>
+
+  <div class="rule"></div>
+
+  <!-- APPROACH -->
+  <section class="band" id="approach">
+    <div class="band-title">
+      <h2 class="h2 reveal">THE APPROACH</h2>
+      <span class="idx num reveal">METHOD / 01</span>
+    </div>
+
+    <div class="approach-stmt">
+      <p class="lead reveal">
+        I DESIGN LIKE THE PRODUCT ALREADY EXISTS AND MY ONLY JOB IS TO REMOVE EVERYTHING THAT IS NOT IT.
+        NO FILLER. NO DECORATION PRETENDING TO BE A DECISION. EVERY PIXEL EARNS ITS RENT OR IT LEAVES.
+      </p>
+    </div>
+
+    <div class="principles">
+      <div class="cell reveal">
+        <span class="tag accent">RESEARCH FIRST</span>
+        <h3>I DIG INTO THE REAL PROBLEM BEFORE I OPEN A SINGLE FRAME. USERS, DATA, EDGE CASES, THE UGLY TRUTH.</h3>
+      </div>
+      <div class="cell reveal">
+        <span class="tag accent">SYSTEMS, NOT SCREENS</span>
+        <h3>I BUILD DESIGN SYSTEMS THAT SCALE. ONE SOURCE OF TRUTH. COMPONENTS THAT SURVIVE CONTACT WITH A REAL TEAM.</h3>
+      </div>
+      <div class="cell reveal">
+        <span class="tag accent">MOTION WITH MEANING</span>
+        <h3>MOTION IS NOT GARNISH. IT GUIDES ATTENTION, SETS RHYTHM, AND MAKES A PRODUCT FEEL ALIVE UNDER YOUR THUMB.</h3>
+      </div>
+      <div class="cell reveal">
+        <span class="tag accent">SHIP, THEN SHARPEN</span>
+        <h3>DESIGN THAT NEVER SHIPS IS A MOODBOARD. I WORK CLOSE TO ENGINEERING SO THE THING GOES LIVE AND KEEPS IMPROVING.</h3>
+      </div>
+    </div>
+  </section>
+
+  <!-- SERVICES -->
+  <section class="band svc" id="services">
+    <div class="band-title" style="margin-bottom:clamp(30px,4vh,60px)">
+      <h2 class="h2 reveal">WHAT I DO</h2>
+      <span class="idx num reveal">SERVICES / 02</span>
+    </div>
+
+    <div class="svc-row reveal">
+      <div class="svc-name">BRAND IDENTITY</div>
+      <div class="svc-desc">LOGOS, TYPE SYSTEMS, COLOR, AND THE VOICE THAT HOLDS IT ALL TOGETHER. IDENTITIES BUILT TO OUTLAST A TREND CYCLE.</div>
+      <div class="svc-meta">NAMING / MARKS / GUIDELINES</div>
+    </div>
+    <div class="svc-row reveal">
+      <div class="svc-name">PRODUCT DESIGN</div>
+      <div class="svc-desc">END TO END UI AND UX FOR WEB AND MOBILE. FLOWS THAT FEEL OBVIOUS AND INTERFACES THAT DO NOT MAKE PEOPLE THINK TWICE.</div>
+      <div class="svc-meta">UI / UX / FLOWS</div>
+    </div>
+    <div class="svc-row reveal">
+      <div class="svc-name">USER RESEARCH</div>
+      <div class="svc-desc">INTERVIEWS, USABILITY TESTING, AND HONEST SYNTHESIS. I FIND WHERE THE PRODUCT HURTS BEFORE IT REACHES YOUR USERS.</div>
+      <div class="svc-meta">INTERVIEWS / TESTING</div>
+    </div>
+    <div class="svc-row reveal">
+      <div class="svc-name">DESIGN SYSTEMS</div>
+      <div class="svc-desc">TOKENS, COMPONENTS, AND DOCUMENTATION THAT LET A WHOLE TEAM MOVE FAST WITHOUT BREAKING THE LOOK OR THE LOGIC.</div>
+      <div class="svc-meta">TOKENS / COMPONENTS</div>
+    </div>
+    <div class="svc-row reveal">
+      <div class="svc-name">PROTOTYPING</div>
+      <div class="svc-desc">HIGH FIDELITY, CLICKABLE, AND CLOSE TO REAL. WE TEST THE FEEL BEFORE A SINGLE LINE OF PRODUCTION CODE GETS WRITTEN.</div>
+      <div class="svc-meta">FIGMA / CODE</div>
+    </div>
+    <div class="svc-row reveal">
+      <div class="svc-name">MOTION AND INTERACTION</div>
+      <div class="svc-desc">SCROLL CHOREOGRAPHY, MICRO INTERACTIONS, AND TRANSITIONS THAT TURN A FLAT SCREEN INTO SOMETHING WORTH REMEMBERING.</div>
+      <div class="svc-meta">GSAP / LENIS / WEBGL</div>
+    </div>
+  </section>
+
+  <div class="rule"></div>
+
+  <!-- WORK -->
+  <section class="band" id="work">
+    <div class="band-title" style="margin-bottom:clamp(40px,6vh,90px)">
+      <h2 class="h2 reveal">SELECTED WORK</h2>
+      <span class="idx num reveal">PROJECTS / 03</span>
+    </div>
+
+    <div class="work-list">
+
+      <article class="proj reveal">
+        <div class="proj-head">
+          <div class="proj-name">NORTHBOUND</div>
+          <div class="proj-tags"><span>PRODUCT</span><span>UI</span><span>DESIGN SYSTEM</span></div>
+        </div>
+        <div class="proj-frame frame-wide"><img data-media="p1" alt="Northbound project"></div>
+        <p class="proj-note">A FINTECH APP REBUILT FROM THE GROUND UP. ONBOARDING TIME CUT IN HALF AND A COMPONENT LIBRARY THAT NOW POWERS EVERY SCREEN.</p>
+      </article>
+
+      <article class="proj reveal">
+        <div class="proj-head">
+          <div class="proj-name">FERAL</div>
+          <div class="proj-tags"><span>BRAND</span><span>MOTION</span><span>WEB</span></div>
+        </div>
+        <div class="proj-frame frame-tall">
+          <div class="live-badge"><span class="live-dot"></span>LIVE</div>
+          <video data-media-video="feral" muted loop playsinline autoplay></video>
+        </div>
+        <p class="proj-note">A CYCLING BRAND WITH A CHIP ON ITS SHOULDER. IDENTITY, MOTION LANGUAGE, AND A SITE THAT MOVES LIKE THE RIDE IT SELLS.</p>
+      </article>
+
+      <article class="proj reveal">
+        <div class="proj-head">
+          <div class="proj-name">AUREL</div>
+          <div class="proj-tags"><span>ECOMMERCE</span><span>ART DIRECTION</span></div>
+        </div>
+        <div class="proj-frame frame-off"><img data-media="p3" alt="Aurel project"></div>
+        <p class="proj-note">A BEAUTY LABEL THAT WANTED LESS NOISE AND MORE CONFIDENCE. STOREFRONT, CAMPAIGN ART, AND A CHECKOUT THAT CONVERTS.</p>
+      </article>
+
+      <article class="proj reveal">
+        <div class="proj-head">
+          <div class="proj-name">SIGNAL</div>
+          <div class="proj-tags"><span>RESEARCH</span><span>DASHBOARD</span><span>SAAS</span></div>
+        </div>
+        <div class="proj-frame frame-mid"><img data-media="p4" alt="Signal project"></div>
+        <p class="proj-note">A DATA HEAVY SAAS DASHBOARD MADE READABLE AT A GLANCE. WEEKS OF RESEARCH TURNED INTO A SCREEN PEOPLE ACTUALLY ENJOY OPENING.</p>
+      </article>
+
+    </div>
+  </section>
+
+  <!-- STATS -->
+  <section class="band stats" id="stats">
+    <div class="band-title">
+      <h2 class="h2 reveal">BY THE COUNT</h2>
+      <span class="idx num reveal">NUMBERS / 04</span>
+    </div>
+    <div class="stat-grid">
+      <div class="stat reveal"><div class="stat-fig num" data-count="3" data-suffix="+">0</div><div class="stat-label">YEARS DESIGNING PRODUCTS THAT SHIP</div></div>
+      <div class="stat reveal"><div class="stat-fig num" data-count="42" data-suffix="">0</div><div class="stat-label">PROJECTS DELIVERED END TO END</div></div>
+      <div class="stat reveal"><div class="stat-fig num" data-count="27" data-suffix="">0</div><div class="stat-label">BRANDS AND FOUNDERS SERVED</div></div>
+      <div class="stat reveal"><div class="stat-fig num" data-count="11" data-suffix="">0</div><div class="stat-label">INDUSTRIES FROM FINTECH TO FASHION</div></div>
+      <div class="stat reveal"><div class="stat-fig num" data-count="96" data-suffix="%">0</div><div class="stat-label">CLIENTS WHO CAME BACK FOR MORE</div></div>
+      <div class="stat reveal"><div class="stat-fig num" data-count="5" data-suffix="">0</div><div class="stat-label">AWARDS AND FEATURE MENTIONS</div></div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section class="contact" id="contact">
+    <h2 class="contact-huge">LET'S<br>MAKE<br><a href="#form">SOMETHING<span class="accent">.</span></a></h2>
+
+    <div class="contact-grid" id="form">
+      <form id="contactForm" novalidate>
+        <div class="field"><label for="n">YOUR NAME</label><input id="n" name="name" placeholder="JANE DOE" required></div>
+        <div class="field"><label for="e">EMAIL</label><input id="e" type="email" name="email" placeholder="JANE@STUDIO.COM" required></div>
+        <div class="field"><label for="p">PHONE</label><input id="p" name="phone" placeholder="+00 000 000 0000"></div>
+        <div class="field"><label for="m">THE PROJECT</label><textarea id="m" name="message" rows="2" placeholder="TELL ME WHAT YOU ARE BUILDING" required></textarea></div>
+        <button class="send" type="submit">SEND IT</button>
+        <div class="form-done" id="done">GOT IT. I WILL REPLY WITHIN 48 HOURS.</div>
+      </form>
+
+      <div class="contact-side">
+        <div class="body">PREFER TO SKIP THE FORM. GO STRAIGHT TO THE SOURCE. NEW WORK, COLLABORATIONS, AND LOUD IDEAS ALL WELCOME.</div>
+        <div>
+          <div class="contact-line"><div class="k">EMAIL</div><a class="v" href="mailto:work.faisalamin@gmail.com">WORK.FAISALAMIN@GMAIL.COM</a></div>
+          <div class="contact-line"><div class="k">PHONE</div><a class="v" href="tel:+920000000000">+92 000 000 0000</a></div>
+          <div class="contact-line"><div class="k">STUDIO HOURS</div><div class="v">MON TO FRI / 09 TILL LATE</div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="foot-brand">FAISAL<span class="reg">®</span></div>
+  <div class="foot-grid">
+    <div class="foot-col">
+      <h4>REACH ME</h4>
+      <a href="mailto:work.faisalamin@gmail.com">WORK.FAISALAMIN@GMAIL.COM</a>
+      <a href="tel:+920000000000">+92 000 000 0000</a>
+    </div>
+    <div class="foot-col">
+      <h4>SOCIAL</h4>
+      <a href="#">INSTAGRAM</a>
+      <a href="#">LINKEDIN</a>
+      <a href="#">DRIBBBLE</a>
+      <a href="#">BEHANCE</a>
+    </div>
+    <div class="foot-col">
+      <h4>NAVIGATE</h4>
+      <a href="#work">WORK</a>
+      <a href="#services">SERVICES</a>
+      <a href="#stats">COUNT</a>
+      <a href="#contact">CONTACT</a>
+    </div>
+    <div class="foot-col">
+      <h4>STATUS</h4>
+      <p class="accent">AVAILABLE FOR NEW WORK</p>
+      <p>BOOKING FROM Q3</p>
+    </div>
+  </div>
+  <div class="foot-bottom">
+    <span>FAISAL AMIN. PRODUCT DESIGNER.</span>
+    <span>ALL RIGHTS RESERVED.</span>
+  </div>
+</footer>
+
+<script>window.MEDIA=/*__MEDIA__*/{};</script>
+<script>/*__LENIS__*/</script>
+<script>/*__GSAP__*/</script>
+<script>/*__SCROLLTRIGGER__*/</script>
+<script>
+(function(){
+  "use strict";
+  var reduce = window.matchMedia("(prefers-reduced-motion:reduce)").matches;
+  var M = window.MEDIA || {};
+
+  /* hydrate media from injected data URIs */
+  document.querySelectorAll("[data-media]").forEach(function(el){
+    var k = el.getAttribute("data-media"); if(M[k]) el.src = M[k];
+  });
+  document.querySelectorAll("[data-media-video]").forEach(function(el){
+    var k = el.getAttribute("data-media-video"); if(M[k]){ el.src = M[k]; el.play&&el.play().catch(function(){}); }
+  });
+
+  /* ---- Lenis smooth scroll driven by GSAP ticker ---- */
+  var lenis=null;
+  if(!reduce && window.Lenis){
+    lenis = new Lenis({ lerp:0.1, smoothWheel:true });
+    if(window.gsap && window.ScrollTrigger){
+      lenis.on("scroll", ScrollTrigger.update);
+      gsap.ticker.add(function(t){ lenis.raf(t*1000); });
+      gsap.ticker.lagSmoothing(0);
+    } else {
+      requestAnimationFrame(function raf(t){ lenis.raf(t); requestAnimationFrame(raf); });
+    }
+  }
+  /* anchor links through Lenis */
+  document.querySelectorAll('a[href^="#"]').forEach(function(a){
+    a.addEventListener("click",function(e){
+      var id=a.getAttribute("href"); if(id.length<2) return;
+      var t=document.querySelector(id); if(!t) return;
+      e.preventDefault();
+      if(lenis) lenis.scrollTo(t,{offset:-10}); else t.scrollIntoView({behavior:"smooth"});
+    });
+  });
+
+  /* ---- reveals + parallax ---- */
+  if(window.gsap && window.ScrollTrigger && !reduce){
+    gsap.registerPlugin(ScrollTrigger);
+    gsap.utils.toArray(".reveal").forEach(function(el){
+      gsap.to(el,{opacity:1,y:0,duration:.9,ease:"power3.out",
+        scrollTrigger:{trigger:el,start:"top 88%"}});
+    });
+    /* hero figure parallax */
+    gsap.to(".hero-figure img",{yPercent:14,ease:"none",
+      scrollTrigger:{trigger:".hero",start:"top top",end:"bottom top",scrub:true}});
+    /* project image drift */
+    gsap.utils.toArray(".proj-frame").forEach(function(f){
+      var m=f.querySelector("img,video"); if(!m) return;
+      gsap.fromTo(m,{yPercent:-6},{yPercent:6,ease:"none",
+        scrollTrigger:{trigger:f,start:"top bottom",end:"bottom top",scrub:true}});
+    });
+  } else {
+    document.querySelectorAll(".reveal").forEach(function(el){el.style.opacity=1;el.style.transform="none";});
+  }
+
+  /* ---- number scramble: random digits mixing then settle ---- */
+  function scramble(el){
+    var target = parseInt(el.getAttribute("data-count"),10)||0;
+    var suffix = el.getAttribute("data-suffix")||"";
+    var dur = 1400, start = performance.now();
+    var digits = String(target).length;
+    function frame(now){
+      var t = Math.min((now-start)/dur,1);
+      var eased = 1-Math.pow(1-t,3);
+      if(t<1){
+        var rnd="";
+        for(var i=0;i<digits;i++){ rnd += Math.floor(Math.random()*10); }
+        // lock in leading digits progressively
+        var lock = Math.floor(eased*digits);
+        var fixed = String(target).slice(0,lock);
+        el.textContent = (fixed + rnd.slice(lock)).slice(0,digits) + suffix;
+        requestAnimationFrame(frame);
+      } else {
+        el.textContent = String(target) + suffix;
+      }
+    }
+    requestAnimationFrame(frame);
+  }
+  var counted=new WeakSet();
+  if(window.ScrollTrigger && !reduce){
+    gsap.utils.toArray("[data-count]").forEach(function(el){
+      ScrollTrigger.create({trigger:el,start:"top 85%",onEnter:function(){
+        if(!counted.has(el)){counted.add(el);scramble(el);}
+      }});
+    });
+  } else {
+    document.querySelectorAll("[data-count]").forEach(function(el){
+      el.textContent = el.getAttribute("data-count") + (el.getAttribute("data-suffix")||"");
+    });
+  }
+
+  /* ---- image-trail cursor ---- */
+  var cursor=document.getElementById("cursor");
+  var trail = (M.trail && M.trail.length) ? M.trail : [];
+  if(cursor && !reduce){
+    var cx=innerWidth/2, cy=innerHeight/2, tx=cx, ty=cy;
+    window.addEventListener("mousemove",function(e){ tx=e.clientX; ty=e.clientY; });
+    (function loop(){ cx+=(tx-cx)*.2; cy+=(ty-cy)*.2; cursor.style.transform="translate("+cx+"px,"+cy+"px) translate(-50%,-50%)"; requestAnimationFrame(loop); })();
+    document.querySelectorAll("a,button,input,textarea,.svc-row,.proj,.stat,.cell").forEach(function(el){
+      el.addEventListener("mouseenter",function(){cursor.classList.add("big");});
+      el.addEventListener("mouseleave",function(){cursor.classList.remove("big");});
+    });
+
+    if(trail.length){
+      var last=0, idx=0, lastX=0, lastY=0;
+      window.addEventListener("mousemove",function(e){
+        var now=performance.now();
+        var dist=Math.hypot(e.clientX-lastX,e.clientY-lastY);
+        if(now-last<55 || dist<40) return;
+        last=now; lastX=e.clientX; lastY=e.clientY;
+        var img=document.createElement("img");
+        img.className="trail-img"; img.src=trail[idx%trail.length]; idx++;
+        img.style.left=e.clientX+"px"; img.style.top=e.clientY+"px";
+        img.style.filter="grayscale(1)";
+        document.body.appendChild(img);
+        var rot=(Math.random()*16-8);
+        img.animate([
+          {transform:"translate(-50%,-50%) scale(.7) rotate("+rot+"deg)",opacity:0},
+          {transform:"translate(-50%,-50%) scale(1) rotate("+rot+"deg)",opacity:1,offset:.12},
+          {transform:"translate(-50%,-60%) scale(1) rotate("+rot+"deg)",opacity:1,offset:.7},
+          {transform:"translate(-50%,-72%) scale(.96) rotate("+rot+"deg)",opacity:0}
+        ],{duration:900,easing:"cubic-bezier(.2,.8,.2,1)"}).onfinish=function(){img.remove();};
+      });
+    }
+  }
+
+  /* ---- contact form (static, no backend) ---- */
+  var form=document.getElementById("contactForm");
+  if(form){
+    form.addEventListener("submit",function(e){
+      e.preventDefault();
+      var name=(document.getElementById("n").value||"").trim();
+      var email=(document.getElementById("e").value||"").trim();
+      var msg=(document.getElementById("m").value||"").trim();
+      if(!name||!email||!msg){
+        var first=!name?"n":!email?"e":"m"; document.getElementById(first).focus(); return;
+      }
+      var body=encodeURIComponent("NAME: "+name+"\nPHONE: "+(document.getElementById("p").value||"")+"\n\n"+msg);
+      window.location.href="mailto:work.faisalamin@gmail.com?subject="+encodeURIComponent("NEW PROJECT FROM "+name)+"&body="+body;
+      document.getElementById("done").style.display="block";
+    });
+  }
+})();
+</script>

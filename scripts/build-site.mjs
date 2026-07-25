@@ -1,0 +1,88 @@
+// Builds a fully self-contained dist/index.html:
+// inlines Thunder (base64), GSAP + ScrollTrigger + Lenis (from node_modules),
+// compressed images (sharp -> webp base64), and one video (base64).
+import { readFile, writeFile, mkdir } from 'node:fs/promises'
+import { fileURLToPath } from 'node:url'
+import path from 'node:path'
+import sharp from 'sharp'
+
+const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..')
+const p = (...s) => path.join(root, ...s)
+
+const b64 = (buf) => buf.toString('base64')
+const readB64 = async (rel) => b64(await readFile(p(rel)))
+
+// ---- fonts (only the weights the CSS actually asks for) ----
+const FONTS = [
+  ['Thunder-BlackLC.ttf', 900],
+  ['Thunder-ExtraBoldLC.ttf', 800],
+  ['Thunder-BoldLC.ttf', 700],
+  ['Thunder-SemiBoldLC.ttf', 600],
+  ['Thunder-MediumLC.ttf', 500],
+]
+async function fontFaces() {
+  let css = ''
+  for (const [file, weight] of FONTS) {
+    const data = await readB64(`src/fonts/thunder/${file}`)
+    css += `@font-face{font-family:"Thunder";font-style:normal;font-weight:${weight};font-display:swap;src:url(data:font/ttf;base64,${data}) format("truetype")}\n`
+  }
+  return css
+}
+
+// ---- images via sharp -> webp ----
+async function img(rel, width, quality) {
+  const buf = await sharp(p(rel)).rotate().resize({ width, withoutEnlargement: true }).webp({ quality }).toBuffer()
+  return `data:image/webp;base64,${b64(buf)}`
+}
+
+const IMG = 'public/images'
+async function buildMedia() {
+  const media = {}
+  media.hero = await img(`${IMG}/Person.jpg`, 1600, 66)
+  media.p1 = await img(`${IMG}/f31b3acf18f423125bf9d429b24cb110.jpg`, 1700, 64)
+  media.p3 = await img(`${IMG}/b0cdb2d617f836e042049ea082b3a1e0.jpg`, 1500, 64)
+  media.p4 = await img(`${IMG}/f1e65886b5a42470225d89bc36a943e5.jpg`, 1700, 64)
+
+  const trailFiles = [
+    '05e7a9cfe3eb98860e28b61adcc35eea.jpg', '1119f0d0b55fe08b6c91303940c58c45.jpg',
+    '2828851645a082388683aff322f2e012.jpg', '642bc1cafe8a196fec5c20140ee137b4.jpg',
+    '6666430b02d09c107431bb83d90c2955.jpg', '98be2b43b7b1ab1d428bd2735262ab49.jpg',
+    '9f3f2b5b9cf7327757193409e89fe807.jpg', 'a38cd4e93e0792b88f15e431aa4f56d7.jpg',
+    'b3d534dec359d44e4b9405d94c514d68.jpg', 'b6fb0943ed64bdb431df114453750d37.jpg',
+    'cb2fe44984644ba0f7f25bfb82535106.jpg', 'e2ad9190acf03116d0847c9ec44d9811.jpg',
+  ]
+  media.trail = []
+  for (const f of trailFiles) media.trail.push(await img(`${IMG}/${f}`, 540, 60))
+
+  // one live video (smallest file, no ffmpeg available)
+  const vid = await readB64('public/videos/gladiator.mp4')
+  media.feral = `data:video/mp4;base64,${vid}`
+  return media
+}
+
+async function main() {
+  let html = await readFile(p('artifact/template.html'), 'utf8')
+
+  const [fonts, media, gsap, st, lenis] = await Promise.all([
+    fontFaces(),
+    buildMedia(),
+    readFile(p('node_modules/gsap/dist/gsap.min.js'), 'utf8'),
+    readFile(p('node_modules/gsap/dist/ScrollTrigger.min.js'), 'utf8'),
+    readFile(p('node_modules/lenis/dist/lenis.min.js'), 'utf8'),
+  ])
+
+  html = html.replace('/*__FONTS__*/', fonts)
+  html = html.replace('/*__MEDIA__*/{}', JSON.stringify(media))
+  html = html.replace('/*__LENIS__*/', () => lenis)
+  html = html.replace('/*__GSAP__*/', () => gsap)
+  html = html.replace('/*__SCROLLTRIGGER__*/', () => st)
+
+  await mkdir(p('dist'), { recursive: true })
+  await writeFile(p('dist/index.html'), html, 'utf8')
+
+  const bytes = Buffer.byteLength(html, 'utf8')
+  console.log(`dist/index.html written: ${(bytes / 1024 / 1024).toFixed(2)} MB`)
+  console.log(`trail images: ${media.trail.length}, video: ${(media.feral.length / 1024 / 1024).toFixed(2)} MB (base64)`)
+}
+
+main().catch((e) => { console.error(e); process.exit(1) })
