@@ -72,16 +72,23 @@ async function buildMedia() {
   media.trail = []
   for (const f of trailFiles) media.trail.push(await img(`${IMG}/${f}`, 540, 60))
 
-  // compress the video (no audio, 900px wide, web-optimised) so the page stays light
-  const tmp = p('dist/_feral.mp4')
+  // compress videos (no audio, scaled, web-optimised) so the page stays light
   await mkdir(p('dist'), { recursive: true })
-  execFileSync(ffmpegPath, [
-    '-y', '-i', p('public/videos/gladiator.mp4'),
-    '-an', '-vf', 'scale=900:-2', '-c:v', 'libx264', '-crf', '30',
-    '-preset', 'veryfast', '-movflags', '+faststart', tmp,
-  ], { stdio: 'ignore' })
-  media.feral = `data:video/mp4;base64,${await readB64('dist/_feral.mp4')}`
-  await rm(tmp, { force: true })
+  const compressVideo = async (rel, scale, crf, seconds) => {
+    const tmp = p(`dist/_v${Math.random().toString(36).slice(2)}.mp4`)
+    execFileSync(ffmpegPath, [
+      '-y', '-i', p(rel), '-an', ...(seconds ? ['-t', String(seconds)] : []),
+      '-vf', `scale=${scale}:-2`, '-c:v', 'libx264',
+      '-crf', String(crf), '-preset', 'veryfast', '-movflags', '+faststart', tmp,
+    ], { stdio: 'ignore' })
+    const data = b64(await readFile(tmp))
+    await rm(tmp, { force: true })
+    console.log(`  ${rel}: ${(data.length / 1024 / 1024).toFixed(2)} MB (base64)`)
+    return `data:video/mp4;base64,${data}`
+  }
+  // short looping clips keep the page light
+  media.feral = await compressVideo('public/videos/gladiator.mp4', 800, 32, 8)   // Feral card
+  media.p1video = await compressVideo('public/videos/feral.mp4', 640, 34, 6)     // Northbound card
   return media
 }
 
