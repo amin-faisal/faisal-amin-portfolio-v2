@@ -12,19 +12,28 @@ const p = (...s) => path.join(root, ...s)
 const b64 = (buf) => buf.toString('base64')
 const readB64 = async (rel) => b64(await readFile(p(rel)))
 
-// ---- fonts (only the weights the CSS actually asks for) ----
-const FONTS = [
+// ---- fonts ----
+const THUNDER = [
   ['Thunder-BlackLC.ttf', 900],
   ['Thunder-ExtraBoldLC.ttf', 800],
   ['Thunder-BoldLC.ttf', 700],
   ['Thunder-SemiBoldLC.ttf', 600],
   ['Thunder-MediumLC.ttf', 500],
 ]
+const GEIST = [
+  ['Geist-Regular.woff2', 400],
+  ['Geist-Medium.woff2', 500],
+  ['Geist-SemiBold.woff2', 600],
+]
 async function fontFaces() {
   let css = ''
-  for (const [file, weight] of FONTS) {
+  for (const [file, weight] of THUNDER) {
     const data = await readB64(`src/fonts/thunder/${file}`)
     css += `@font-face{font-family:"Thunder";font-style:normal;font-weight:${weight};font-display:swap;src:url(data:font/ttf;base64,${data}) format("truetype")}\n`
+  }
+  for (const [file, weight] of GEIST) {
+    const data = await readB64(`node_modules/geist/dist/fonts/geist-sans/${file}`)
+    css += `@font-face{font-family:"Geist";font-style:normal;font-weight:${weight};font-display:swap;src:url(data:font/woff2;base64,${data}) format("woff2")}\n`
   }
   return css
 }
