@@ -20,11 +20,21 @@ const THUNDER = [
   ['Thunder-SemiBoldLC.ttf', 600],
   ['Thunder-MediumLC.ttf', 500],
 ]
+// Geist is used ONLY for UI chrome (buttons, nav, small labels) — Thunder is too heavy there.
+const GEIST = [
+  ['Geist-Regular.woff2', 400],
+  ['Geist-Medium.woff2', 500],
+  ['Geist-SemiBold.woff2', 600],
+]
 async function fontFaces() {
   let css = ''
   for (const [file, weight] of THUNDER) {
     const data = await readB64(`src/fonts/thunder/${file}`)
     css += `@font-face{font-family:"Thunder";font-style:normal;font-weight:${weight};font-display:swap;src:url(data:font/ttf;base64,${data}) format("truetype")}\n`
+  }
+  for (const [file, weight] of GEIST) {
+    const data = await readB64(`node_modules/geist/dist/fonts/geist-sans/${file}`)
+    css += `@font-face{font-family:"Geist";font-style:normal;font-weight:${weight};font-display:swap;src:url(data:font/woff2;base64,${data}) format("woff2")}\n`
   }
   return css
 }
@@ -43,13 +53,30 @@ async function buildMedia() {
   media.p3 = await img(`${IMG}/b0cdb2d617f836e042049ea082b3a1e0.jpg`, 1500, 64)
   media.p4 = await img(`${IMG}/f1e65886b5a42470225d89bc36a943e5.jpg`, 1700, 64)
 
+  // one image per service (shown on hover) — represents work done in that niche
+  const svcFiles = [
+    '6666430b02d09c107431bb83d90c2955.jpg', '98be2b43b7b1ab1d428bd2735262ab49.jpg',
+    '2828851645a082388683aff322f2e012.jpg', 'b6fb0943ed64bdb431df114453750d37.jpg',
+    'e2ad9190acf03116d0847c9ec44d9811.jpg', 'cb2fe44984644ba0f7f25bfb82535106.jpg',
+  ]
+  media.svc = []
+  for (const f of svcFiles) media.svc.push(await img(`${IMG}/${f}`, 900, 64))
+
+  // testimonial author photos
+  const testiFiles = [
+    '642bc1cafe8a196fec5c20140ee137b4.jpg', '9f3f2b5b9cf7327757193409e89fe807.jpg',
+    'a38cd4e93e0792b88f15e431aa4f56d7.jpg',
+  ]
+  media.testi = []
+  for (const f of testiFiles) media.testi.push(await img(`${IMG}/${f}`, 1100, 66))
+
+  // hero image trail
   const trailFiles = [
     '05e7a9cfe3eb98860e28b61adcc35eea.jpg', '1119f0d0b55fe08b6c91303940c58c45.jpg',
-    '2828851645a082388683aff322f2e012.jpg', '642bc1cafe8a196fec5c20140ee137b4.jpg',
-    '6666430b02d09c107431bb83d90c2955.jpg', '98be2b43b7b1ab1d428bd2735262ab49.jpg',
-    '9f3f2b5b9cf7327757193409e89fe807.jpg', 'a38cd4e93e0792b88f15e431aa4f56d7.jpg',
-    'b3d534dec359d44e4b9405d94c514d68.jpg', 'b6fb0943ed64bdb431df114453750d37.jpg',
-    'cb2fe44984644ba0f7f25bfb82535106.jpg', 'e2ad9190acf03116d0847c9ec44d9811.jpg',
+    'b3d534dec359d44e4b9405d94c514d68.jpg', '6666430b02d09c107431bb83d90c2955.jpg',
+    '98be2b43b7b1ab1d428bd2735262ab49.jpg', '2828851645a082388683aff322f2e012.jpg',
+    'b6fb0943ed64bdb431df114453750d37.jpg', 'e2ad9190acf03116d0847c9ec44d9811.jpg',
+    '642bc1cafe8a196fec5c20140ee137b4.jpg', '9f3f2b5b9cf7327757193409e89fe807.jpg',
   ]
   media.trail = []
   for (const f of trailFiles) media.trail.push(await img(`${IMG}/${f}`, 540, 60))
