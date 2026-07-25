@@ -5,13 +5,13 @@
     --paper:#ECE7DD;
     --paper-2:#E3DDD0;
     --ink:#17130E;
-    --ink-2:#4A4238;
+    --ink-2:#5A5147;
     --accent:#C6401A;
     --accent-deep:#8F2B0E;
-    --line:rgba(23,19,14,.14);
+    --line:rgba(23,19,14,.16);
+    --line-on-dark:rgba(236,231,221,.2);
     --gutter:20px;
     --thunder:"Thunder",Arial,sans-serif;
-    --geist:"Geist","Helvetica Neue",Arial,sans-serif;
   }
 
   *{margin:0;padding:0;box-sizing:border-box}
@@ -19,163 +19,144 @@
   body{
     background:var(--paper);
     color:var(--ink);
-    font-family:var(--geist);
+    font-family:var(--thunder);
+    text-transform:uppercase;
+    font-weight:500;                 /* body: one weight lighter than the headings */
     font-size:24px;
-    line-height:1.32;
+    line-height:1.14;
+    letter-spacing:.005em;
     overflow-x:hidden;
     cursor:none;
   }
   ::selection{background:var(--accent);color:var(--paper)}
   a{color:inherit;text-decoration:none}
   img,video{display:block;max-width:100%}
-  button,input,textarea{font-family:inherit;color:inherit}
+  button,input,textarea{font-family:inherit;text-transform:uppercase;color:inherit}
   input,textarea{cursor:text}
 
-  /* thunder headings, caps */
-  .t{font-family:var(--thunder);text-transform:uppercase;letter-spacing:-.005em}
-  .mega{font-family:var(--thunder);text-transform:uppercase;font-weight:900;line-height:.8;letter-spacing:-.015em;text-wrap:balance;font-size:clamp(84px,20vw,320px)}
-  .h1{font-family:var(--thunder);text-transform:uppercase;font-weight:900;line-height:.82;letter-spacing:-.01em;text-wrap:balance;font-size:clamp(60px,13vw,200px)}
-  .h2{font-family:var(--thunder);text-transform:uppercase;font-weight:800;line-height:.84;letter-spacing:-.01em;font-size:clamp(52px,9vw,148px)}
-  .h3{font-family:var(--thunder);text-transform:uppercase;font-weight:800;line-height:.9;font-size:clamp(34px,4.4vw,72px)}
-
-  /* geist body roles (sentence case, readable) */
-  .lead{font-family:var(--geist);font-weight:500;line-height:1.14;font-size:clamp(26px,2.7vw,42px);letter-spacing:-.01em}
-  .body{font-family:var(--geist);font-weight:400;line-height:1.32;font-size:clamp(24px,1.5vw,27px)}
-  .meta{font-family:var(--geist);font-weight:500;font-size:24px;letter-spacing:.02em}
+  .mega{font-weight:900;line-height:.8;letter-spacing:-.015em;text-wrap:balance;font-size:clamp(84px,20vw,300px)}
+  .h1{font-weight:900;line-height:.82;letter-spacing:-.01em;text-wrap:balance;font-size:clamp(60px,13vw,200px)}
+  .h2{font-weight:800;line-height:.84;letter-spacing:-.01em;font-size:clamp(52px,9vw,144px)}
+  .h3{font-weight:800;line-height:.9;font-size:clamp(34px,4.4vw,68px)}
+  .lead{font-weight:500;line-height:1.02;font-size:clamp(28px,3.3vw,50px);letter-spacing:-.005em}
+  .body{font-weight:500;line-height:1.18;font-size:clamp(24px,1.5vw,28px)}
+  .meta{font-weight:500;font-size:24px;letter-spacing:.05em}
   .num{font-variant-numeric:tabular-nums;font-feature-settings:"tnum"}
   .accent{color:var(--accent)}
 
   main{width:100%}
   section{padding:0 var(--gutter)}
-  .rule-thin{height:1px;background:var(--line);width:100%}
+  .band-title{display:flex;justify-content:space-between;align-items:baseline;gap:20px;flex-wrap:wrap}
+  .band-title .idx{font-weight:500;font-size:24px;color:var(--accent);letter-spacing:.05em}
 
   /* ---------- top bar ---------- */
   .bar{position:fixed;top:0;left:0;right:0;z-index:50;display:flex;align-items:center;justify-content:space-between;padding:18px var(--gutter)}
-  .bar .brand{font-family:var(--thunder);text-transform:uppercase;font-weight:900;font-size:30px;letter-spacing:-.01em}
+  .bar .brand{font-weight:900;font-size:30px;letter-spacing:-.01em}
   .bar .brand .dot{color:var(--accent)}
   .bar nav{display:flex;gap:30px}
-  .bar nav a{font-family:var(--geist);font-weight:500;font-size:24px;position:relative}
+  .bar nav a{font-weight:500;font-size:24px;position:relative}
   .bar nav a::after{content:"";position:absolute;left:0;bottom:-5px;width:0;height:2px;background:var(--accent);transition:width .3s}
   .bar nav a:hover::after{width:100%}
   @media(max-width:720px){.bar nav{gap:18px}.bar nav a:nth-child(n+3){display:none}}
 
-  /* ---------- hero ---------- */
-  .hero{position:relative;min-height:100svh;display:flex;flex-direction:column;justify-content:flex-end;padding-top:110px;padding-bottom:26px;overflow:hidden}
-  .hero-media{position:absolute;z-index:1;right:6vw;top:15vh;width:min(38vw,520px);height:min(52vh,640px);overflow:hidden}
-  .hero-media img{width:100%;height:100%;object-fit:cover;filter:grayscale(1) contrast(1.04) brightness(.96)}
-  .hero-media::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 55%,var(--paper))}
-  .hero-headline{position:relative;z-index:3;mix-blend-mode:normal}
+  /* ---------- hero (v1 restored, no overlapping text) ---------- */
+  .hero{position:relative;min-height:100svh;display:flex;flex-direction:column;justify-content:flex-end;padding-top:104px;padding-bottom:26px;overflow:hidden}
+  .hero-figure{position:absolute;z-index:1;top:0;right:0;width:min(46vw,700px);height:100%;overflow:hidden}
+  .hero-figure img{width:100%;height:100%;object-fit:cover;filter:grayscale(1) contrast(1.05)}
+  .hero-figure::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,var(--paper),transparent 34%),linear-gradient(0deg,var(--paper),transparent 26%)}
+  .hero-headline{position:relative;z-index:3}
   .hero-headline .mega span{display:block}
-  .hero-row{position:relative;z-index:3;display:flex;justify-content:space-between;align-items:flex-end;gap:30px 50px;flex-wrap:wrap;margin-top:clamp(30px,5vh,60px)}
-  .hero-intro{max-width:52ch;display:flex;flex-direction:column;gap:16px}
-  .hero-role{font-weight:700;font-size:clamp(24px,1.7vw,30px);color:var(--accent);letter-spacing:.01em}
-  .hero-cta{font-family:var(--thunder);text-transform:uppercase;font-weight:800;font-size:clamp(28px,2.4vw,40px);
-    background:var(--ink);color:var(--paper);padding:16px 30px;display:inline-flex;align-items:center;gap:14px;white-space:nowrap;transition:background .25s,color .25s,transform .25s}
+  .hero-foot{position:relative;z-index:3;display:flex;justify-content:space-between;align-items:flex-end;gap:30px 50px;flex-wrap:wrap;margin-top:clamp(30px,5vh,58px)}
+  .hero-foot .body{max-width:40ch}
+  .hero-cta{font-weight:800;font-size:clamp(28px,2.4vw,40px);background:var(--ink);color:var(--paper);padding:16px 30px;
+    display:inline-flex;align-items:center;gap:14px;white-space:nowrap;transition:background .25s,color .25s,transform .25s}
   .hero-cta:hover{background:var(--accent);color:var(--paper);transform:translateY(-3px)}
-  @media(max-width:820px){.hero-media{width:66vw;opacity:.5;right:0}}
+  @media(max-width:820px){.hero-figure{width:70vw;opacity:.5}}
 
-  /* ---------- approach ---------- */
-  .approach{padding-top:clamp(90px,13vh,190px);padding-bottom:clamp(80px,11vh,170px);position:relative}
-  .approach .lead{max-width:26ch;margin-bottom:clamp(50px,8vh,130px)}
-  .principles{display:flex;flex-direction:column;gap:clamp(40px,6vh,90px)}
-  .principle{display:grid;grid-template-columns:0.5fr 1.5fr;gap:clamp(20px,3vw,60px);align-items:start}
-  .principle:nth-child(2){padding-left:clamp(0px,12vw,220px)}
-  .principle:nth-child(4){padding-left:clamp(0px,20vw,340px)}
-  .principle .k{font-family:var(--thunder);text-transform:uppercase;font-weight:800;font-size:clamp(30px,3.4vw,58px);line-height:.9;color:var(--accent)}
-  .principle .v{font-family:var(--thunder);text-transform:uppercase;font-weight:800;font-size:clamp(30px,3.6vw,62px);line-height:.94}
-  .principle .v em{font-style:normal;color:var(--accent)}
-  .principle .d{font-family:var(--geist);font-weight:400;font-size:clamp(24px,1.4vw,26px);line-height:1.34;max-width:52ch;margin-top:20px;color:var(--ink-2)}
-  @media(max-width:820px){.principle{grid-template-columns:1fr}.principle:nth-child(2),.principle:nth-child(4){padding-left:0}}
+  /* ---------- approach (v1 grid restored, thin lines, hover fill) ---------- */
+  .approach{padding-top:clamp(90px,13vh,180px);padding-bottom:clamp(80px,11vh,170px);position:relative}
+  .approach .lead{max-width:24ch;margin:0 0 clamp(46px,7vh,110px)}
+  .principles{display:grid;grid-template-columns:repeat(2,1fr);gap:1px;background:var(--line);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+  .cell{background:var(--paper);padding:clamp(30px,3vw,58px) clamp(22px,2.4vw,44px);min-height:40vh;display:flex;flex-direction:column;justify-content:space-between;gap:26px;transition:background .35s,color .35s}
+  .cell:hover{background:var(--accent);color:var(--paper)}
+  .cell:hover .clabel{color:var(--paper)}
+  .clabel{font-weight:500;font-size:24px;color:var(--accent);letter-spacing:.05em}
+  .cell h3{font-weight:800;font-size:clamp(30px,3vw,52px);line-height:.94}
+  @media(max-width:720px){.principles{grid-template-columns:1fr}}
 
-  /* ---------- services (dark, sticky word + overlapping panel) ---------- */
-  .services{position:relative;background:var(--ink);color:var(--paper);margin-top:clamp(40px,6vh,90px)}
-  .services-sticky{position:sticky;top:0;height:100vh;display:flex;align-items:center;justify-content:center;overflow:hidden}
-  .services-word{font-family:var(--thunder);text-transform:uppercase;font-weight:900;line-height:.72;color:var(--paper);font-size:clamp(110px,33vw,520px);letter-spacing:-.02em}
-  .services-panel{position:relative;z-index:2;background:var(--paper);color:var(--ink);margin-top:-42vh;padding:clamp(50px,7vh,110px) var(--gutter) clamp(60px,9vh,140px)}
-  .services-head{display:flex;justify-content:space-between;align-items:baseline;gap:20px;flex-wrap:wrap;margin-bottom:clamp(30px,5vh,70px)}
+  /* ---------- services (v1 list restored, bigger) ---------- */
+  .services{padding-top:clamp(80px,11vh,170px);padding-bottom:clamp(70px,10vh,150px)}
+  .services .band-title{margin-bottom:clamp(34px,5vh,70px)}
   .svc{border-top:1px solid var(--line)}
   .svc-row{display:grid;grid-template-columns:1.1fr 1.3fr 0.5fr;gap:clamp(20px,2.6vw,50px);align-items:start;
-    padding:clamp(34px,4vw,68px) 0;border-bottom:1px solid var(--line);transition:padding-left .4s,background .4s}
+    padding:clamp(34px,4vw,66px) 0;border-bottom:1px solid var(--line);transition:padding-left .4s}
   .svc-row:hover{padding-left:24px}
   .svc-row:hover .svc-name{color:var(--accent)}
-  .svc-name{font-family:var(--thunder);text-transform:uppercase;font-weight:900;font-size:clamp(44px,7vw,124px);line-height:.82;transition:color .3s}
-  .svc-desc{font-family:var(--geist);font-weight:400;font-size:clamp(24px,1.5vw,28px);line-height:1.32;max-width:44ch;color:var(--ink-2)}
-  .svc-meta{font-family:var(--geist);font-weight:500;font-size:24px;text-align:right;color:var(--ink-2)}
+  .svc-name{font-weight:900;font-size:clamp(44px,7vw,120px);line-height:.82;transition:color .3s}
+  .svc-desc{font-weight:500;font-size:clamp(24px,1.5vw,28px);line-height:1.18;max-width:44ch;color:var(--ink-2)}
+  .svc-meta{font-weight:500;font-size:24px;text-align:right;color:var(--ink-2);letter-spacing:.03em}
   @media(max-width:900px){.svc-row{grid-template-columns:1fr}.svc-meta{text-align:left}}
 
-  /* ---------- work (asymmetric) ---------- */
-  .work{padding-top:clamp(90px,13vh,190px);padding-bottom:clamp(70px,10vh,150px)}
-  .work-head{display:flex;justify-content:space-between;align-items:baseline;gap:20px;flex-wrap:wrap;margin-bottom:clamp(46px,7vh,100px)}
+  /* ---------- work (asymmetric, animated cards) ---------- */
+  .work{padding-top:clamp(90px,13vh,180px);padding-bottom:clamp(70px,10vh,150px)}
+  .work .band-title{margin-bottom:clamp(46px,7vh,100px)}
   .work-flow{display:flex;flex-direction:column;gap:clamp(70px,11vh,170px)}
-  .proj-media{position:relative;overflow:hidden;background:var(--paper-2)}
-  .proj-media img,.proj-media video{width:100%;height:100%;object-fit:cover;filter:grayscale(1) contrast(1.03);transition:filter .6s,transform 1s cubic-bezier(.2,.8,.2,1)}
-  .proj:hover .proj-media img,.proj:hover .proj-media video{filter:grayscale(0);transform:scale(1.04)}
-  .proj-cap{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap;margin-top:22px}
-  .proj-name{font-family:var(--thunder);text-transform:uppercase;font-weight:900;font-size:clamp(52px,10vw,168px);line-height:.8}
-  .proj-tags{display:flex;gap:18px;flex-wrap:wrap;font-family:var(--geist);font-weight:500;font-size:24px;color:var(--ink-2)}
+  .proj-media{position:relative;overflow:hidden;background:var(--paper-2);clip-path:inset(100% 0 0 0)}
+  .proj-media img,.proj-media video{width:100%;height:100%;object-fit:cover;filter:grayscale(1) contrast(1.03);transition:filter .6s}
+  .proj:hover .proj-media img,.proj:hover .proj-media video{filter:grayscale(0)}
+  .proj-cap{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap;margin-top:22px;overflow:hidden}
+  .proj-name{font-weight:900;font-size:clamp(52px,10vw,164px);line-height:.8}
+  .proj-tags{display:flex;gap:18px;flex-wrap:wrap;font-weight:500;font-size:24px;color:var(--ink-2)}
   .proj-tags span{display:inline-flex;align-items:center;gap:10px}
   .proj-tags span::before{content:"";width:9px;height:9px;background:var(--accent);display:inline-block}
-  .proj-note{font-family:var(--geist);font-weight:400;font-size:clamp(24px,1.4vw,27px);line-height:1.34;max-width:46ch;color:var(--ink-2);margin-top:14px}
-  /* sizes: never equal */
-  .row-2{display:flex;gap:clamp(20px,3vw,56px);align-items:flex-start;flex-wrap:wrap}
+  .proj-note{font-weight:500;font-size:clamp(24px,1.4vw,27px);line-height:1.2;max-width:46ch;color:var(--ink-2);margin-top:14px}
   .m-xl{aspect-ratio:16/8;width:100%}
-  .m-a{aspect-ratio:4/5;flex:1.5;min-width:280px}
-  .m-b{aspect-ratio:3/4;flex:1;min-width:240px;margin-top:clamp(40px,8vh,120px)}
+  .m-a{aspect-ratio:4/5}
+  .m-b{aspect-ratio:3/4}
   .m-video{aspect-ratio:16/10;width:66%;margin-left:auto}
-  @media(max-width:820px){.m-video{width:100%}.m-a,.m-b{flex:1 1 100%}.m-b{margin-top:0}}
+  .row-2{display:flex;gap:clamp(20px,3vw,56px);align-items:flex-start;flex-wrap:wrap}
+  @media(max-width:820px){.m-video{width:100%}}
 
   /* ---------- stats ---------- */
   .stats{background:var(--ink);color:var(--paper);padding-top:clamp(80px,11vh,170px);padding-bottom:clamp(80px,11vh,170px)}
-  .stats-head{display:flex;justify-content:space-between;align-items:baseline;gap:20px;flex-wrap:wrap;margin-bottom:clamp(40px,6vh,90px)}
-  .stat-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(30px,4vw,70px) clamp(24px,3vw,50px)}
-  .stat-fig{font-family:var(--thunder);text-transform:uppercase;font-weight:900;font-size:clamp(84px,11vw,200px);line-height:.76;color:var(--accent)}
-  .stat-label{font-family:var(--geist);font-weight:400;font-size:clamp(24px,1.4vw,27px);line-height:1.24;max-width:22ch;color:var(--paper);margin-top:12px;opacity:.85}
+  .stats .band-title{margin-bottom:clamp(40px,6vh,90px)}
+  .stats .idx{color:var(--accent)}
+  .stat-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(30px,4vw,66px) clamp(24px,3vw,50px)}
+  .stat-fig{font-weight:900;font-size:clamp(84px,11vw,190px);line-height:.76;color:var(--accent)}
+  .stat-label{font-weight:500;font-size:clamp(24px,1.4vw,27px);line-height:1.16;max-width:22ch;color:var(--paper);margin-top:12px;opacity:.85}
   @media(max-width:820px){.stat-grid{grid-template-columns:1fr 1fr}}
   @media(max-width:520px){.stat-grid{grid-template-columns:1fr}}
 
-  /* ---------- testimonials ---------- */
-  .testi{padding-top:clamp(90px,13vh,190px);padding-bottom:clamp(80px,11vh,170px)}
-  .testi-head{margin-bottom:clamp(50px,8vh,120px)}
-  .testi-list{display:flex;flex-direction:column;gap:clamp(60px,9vh,130px)}
-  .quote{display:grid;grid-template-columns:0.35fr 1.65fr;gap:clamp(20px,3vw,60px);align-items:start}
-  .quote:nth-child(2){padding-left:clamp(0px,16vw,280px)}
-  .quote blockquote{font-family:var(--geist);font-weight:500;font-size:clamp(30px,3.6vw,60px);line-height:1.06;letter-spacing:-.01em;max-width:20ch}
-  .quote blockquote b{color:var(--accent);font-weight:500}
-  .quote .who{font-family:var(--thunder);text-transform:uppercase;font-weight:800;font-size:clamp(28px,2.4vw,40px);line-height:.92}
-  .quote .role{font-family:var(--geist);font-weight:400;font-size:24px;color:var(--ink-2);margin-top:8px}
-  @media(max-width:820px){.quote{grid-template-columns:1fr}.quote:nth-child(2){padding-left:0}}
-
-  /* ---------- contact ---------- */
-  .contact{padding-top:clamp(90px,13vh,200px);padding-bottom:clamp(50px,7vh,110px)}
-  .contact-huge{font-family:var(--thunder);text-transform:uppercase;font-weight:900;line-height:.76;letter-spacing:-.02em;font-size:clamp(92px,22vw,360px);text-wrap:balance}
+  /* ---------- contact (heading smaller) ---------- */
+  .contact{padding-top:clamp(90px,13vh,190px);padding-bottom:clamp(50px,7vh,110px)}
+  .contact-huge{font-weight:900;line-height:.86;letter-spacing:-.015em;font-size:clamp(56px,10vw,150px);text-wrap:balance}
   .contact-huge a:hover{color:var(--accent)}
-  .contact-grid{display:grid;grid-template-columns:1.1fr 1fr;gap:clamp(40px,6vw,110px);margin-top:clamp(50px,7vh,120px)}
+  .contact-grid{display:grid;grid-template-columns:1.1fr 1fr;gap:clamp(40px,6vw,110px);margin-top:clamp(46px,6vh,90px)}
   @media(max-width:900px){.contact-grid{grid-template-columns:1fr}}
   .field{display:flex;flex-direction:column;gap:12px;border-bottom:1px solid var(--ink);padding:24px 0}
-  .field label{font-family:var(--geist);font-weight:500;font-size:24px;color:var(--ink-2)}
-  .field input,.field textarea{background:transparent;border:none;outline:none;font-family:var(--thunder);text-transform:uppercase;font-weight:700;font-size:clamp(30px,3vw,46px);line-height:1;resize:none}
+  .field label{font-weight:500;font-size:24px;color:var(--ink-2)}
+  .field input,.field textarea{background:transparent;border:none;outline:none;font-weight:700;font-size:clamp(30px,3vw,46px);line-height:1;resize:none}
   .field input::placeholder,.field textarea::placeholder{color:var(--line)}
   .field input:focus,.field textarea:focus{color:var(--accent)}
-  .send{margin-top:38px;width:100%;background:var(--ink);color:var(--paper);border:none;padding:clamp(30px,4vw,54px);
-    font-family:var(--thunder);text-transform:uppercase;font-weight:900;font-size:clamp(44px,8vw,120px);line-height:.9;cursor:none;transition:background .25s}
+  .send{margin-top:38px;width:100%;background:var(--ink);color:var(--paper);border:none;padding:clamp(26px,3.4vw,46px);
+    font-weight:900;font-size:clamp(40px,7vw,104px);line-height:.9;cursor:none;transition:background .25s}
   .send:hover{background:var(--accent)}
   .contact-side{display:flex;flex-direction:column;justify-content:space-between;gap:40px}
   .contact-line{padding-top:20px;margin-top:20px;border-top:1px solid var(--line)}
-  .contact-line .k{font-family:var(--geist);font-weight:500;font-size:24px;color:var(--ink-2)}
-  .contact-line .v{font-family:var(--thunder);text-transform:uppercase;font-weight:900;font-size:clamp(34px,4.2vw,64px);line-height:.9;word-break:break-word;margin-top:6px}
+  .contact-line .k{font-weight:500;font-size:24px;color:var(--ink-2)}
+  .contact-line .v{font-weight:900;font-size:clamp(34px,4.2vw,60px);line-height:.9;word-break:break-word;margin-top:6px}
   .contact-line .v:hover{color:var(--accent)}
-  .form-done{display:none;font-family:var(--geist);font-weight:500;font-size:clamp(26px,2.4vw,36px);line-height:1.1;color:var(--accent);padding:34px 0}
+  .form-done{display:none;font-weight:500;font-size:clamp(26px,2.4vw,34px);line-height:1.06;color:var(--accent);padding:34px 0}
 
-  /* ---------- footer ---------- */
-  footer{background:var(--ink);color:var(--paper);padding:clamp(70px,9vh,130px) var(--gutter) 30px;position:relative;overflow:hidden}
-  .foot-huge{font-family:var(--thunder);text-transform:uppercase;font-weight:900;line-height:.72;letter-spacing:-.02em;font-size:clamp(84px,26vw,440px);color:var(--paper)}
-  .foot-mail{display:inline-block;font-family:var(--thunder);text-transform:uppercase;font-weight:800;font-size:clamp(34px,6vw,110px);line-height:.9;margin-top:clamp(20px,3vh,40px);word-break:break-word}
-  .foot-mail:hover{color:var(--accent)}
-  .foot-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:32px;margin:clamp(50px,7vh,110px) 0 50px;border-top:1px solid rgba(236,231,221,.2);padding-top:46px}
-  .foot-col h4{font-family:var(--geist);font-weight:500;font-size:24px;color:var(--accent);margin-bottom:18px}
-  .foot-col a,.foot-col p{display:block;font-family:var(--geist);font-weight:400;font-size:clamp(24px,1.5vw,28px);line-height:1.34;color:var(--paper)}
+  /* ---------- footer (name + email fill the width) ---------- */
+  footer{background:var(--ink);color:var(--paper);padding:clamp(70px,9vh,120px) var(--gutter) 30px;position:relative;overflow:hidden}
+  .foot-name{font-weight:900;line-height:.8;letter-spacing:-.02em;color:var(--paper);font-size:clamp(56px,19.5vw,340px);white-space:nowrap}
+  .foot-mail{display:block;font-weight:800;line-height:.86;letter-spacing:-.01em;color:var(--accent);font-size:clamp(30px,8.1vw,168px);white-space:nowrap;margin-top:clamp(14px,2vh,34px)}
+  .foot-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:32px;margin:clamp(50px,7vh,100px) 0 50px;border-top:1px solid var(--line-on-dark);padding-top:46px}
+  .foot-col h4{font-weight:500;font-size:24px;color:var(--accent);margin-bottom:18px;letter-spacing:.04em}
+  .foot-col a,.foot-col p{display:block;font-weight:500;font-size:clamp(24px,1.5vw,28px);line-height:1.28;color:var(--paper)}
   .foot-col a:hover{color:var(--accent)}
-  .foot-bottom{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;font-family:var(--geist);font-weight:400;font-size:24px;color:rgba(236,231,221,.55)}
+  .foot-bottom{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;font-weight:500;font-size:24px;color:rgba(236,231,221,.55)}
   @media(max-width:900px){.foot-grid{grid-template-columns:repeat(2,1fr)}}
 
   /* ---------- decorative vector shapes ---------- */
@@ -184,19 +165,17 @@
   .spin-slow{animation:spin 34s linear infinite}
   @keyframes spin{to{transform:rotate(360deg)}}
 
-  /* ---------- custom cursor ---------- */
+  /* ---------- cursor: filled square (orange on light, cream on dark), image trail in hero + services ---------- */
   #cursor{position:fixed;top:0;left:0;z-index:80;pointer-events:none;transform:translate(-50%,-50%);
-    width:28px;height:28px;color:var(--ink);
-    background-image:radial-gradient(currentColor 1.4px,transparent 1.6px);
-    background-size:9px 9px;background-position:center;transition:width .22s,height .22s,color .22s,opacity .22s,background-size .22s}
-  #cursor.hot{width:52px;height:52px;color:var(--accent);background-size:11px 11px}
-  #cursor.hero{width:12px;height:12px;background-image:none;background-color:var(--accent)}
-  #cursor.hero.hot{width:14px;height:14px}
+    width:20px;height:20px;background:var(--accent);transition:width .2s,height .2s,background .2s,opacity .2s}
+  #cursor.on-dark{background:var(--paper)}
+  #cursor.hot{width:38px;height:38px}
+  #cursor.hide{opacity:0}
   .trail-img{position:fixed;z-index:75;pointer-events:none;object-fit:cover;transform:translate(-50%,-50%);will-change:transform,opacity;filter:grayscale(1)}
   @media(hover:none){#cursor,.trail-img{display:none}body{cursor:auto}}
 
   .reveal{opacity:0;transform:translateY(42px)}
-  @media(prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none}#cursor,.trail-img,.spin,.spin-slow{animation:none}#cursor,.trail-img{display:none}body{cursor:auto}}
+  @media(prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none}.proj-media{clip-path:none!important}#cursor,.trail-img,.spin,.spin-slow{animation:none}#cursor,.trail-img{display:none}body{cursor:auto}}
 </style>
 
 <div id="cursor"></div>
@@ -215,9 +194,8 @@
 
   <!-- HERO -->
   <section class="hero" id="hero">
-    <div class="hero-media"><img data-media="hero" alt="Portrait"></div>
-
-    <svg class="deco spin" style="left:8vw;top:24vh;width:64px;height:64px" viewBox="0 0 100 100" aria-hidden="true">
+    <div class="hero-figure"><img data-media="hero" alt="Portrait"></div>
+    <svg class="deco spin" style="left:7vw;top:22vh;width:60px;height:60px" viewBox="0 0 100 100" aria-hidden="true">
       <path d="M50 0 L60 40 L100 50 L60 60 L50 100 L40 60 L0 50 L40 40 Z" fill="currentColor"/>
     </svg>
 
@@ -225,18 +203,15 @@
       <h1 class="mega"><span>DESIGN</span><span>THAT REFUSES</span><span>TO <span class="accent">BLEND IN.</span></span></h1>
     </div>
 
-    <div class="hero-row">
-      <div class="hero-intro">
-        <div class="hero-role t">Product Designer / 3 Yrs / Independent</div>
-        <p class="body">Turning tangled, half formed ideas into interfaces that ship, scale, and actually get used. For founders and teams who would rather be a landmark than a template.</p>
-      </div>
+    <div class="hero-foot">
+      <p class="body">Product designer, three years deep and independent by choice. Working with founders and teams who would rather be a landmark than a template.</p>
       <a href="#contact" class="hero-cta" data-no-trail>START A PROJECT <span aria-hidden="true">&rarr;</span></a>
     </div>
   </section>
 
   <!-- APPROACH -->
   <section class="approach" id="approach">
-    <svg class="deco spin-slow" style="right:10vw;top:8vh;width:90px;height:90px" viewBox="0 0 100 100" aria-hidden="true">
+    <svg class="deco spin-slow" style="right:9vw;top:8vh;width:88px;height:88px" viewBox="0 0 100 100" aria-hidden="true">
       <circle cx="50" cy="50" r="46" fill="none" stroke="currentColor" stroke-width="1.5"/>
       <circle cx="50" cy="50" r="30" fill="none" stroke="currentColor" stroke-width="1.5"/>
       <circle cx="50" cy="50" r="14" fill="none" stroke="currentColor" stroke-width="1.5"/>
@@ -245,121 +220,104 @@
     <h2 class="lead reveal">I design like the product already exists and my only job is to remove everything that is not it.</h2>
 
     <div class="principles">
-      <div class="principle reveal">
-        <div class="k">01 / Research</div>
-        <div>
-          <div class="v">I dig into the <em>real</em> problem first</div>
-          <p class="d">Users, data, edge cases, the ugly truth. Before a single frame gets drawn I know what actually needs solving, not what looks good in a deck.</p>
-        </div>
+      <div class="cell reveal">
+        <span class="clabel">Research First</span>
+        <h3>I dig into the real problem before I open a single frame. Users, data, edge cases, the ugly truth.</h3>
       </div>
-      <div class="principle reveal">
-        <div class="k">02 / Systems</div>
-        <div>
-          <div class="v">Systems, not <em>screens</em></div>
-          <p class="d">One source of truth. Tokens and components that survive contact with a real team and keep the product coherent as it scales past a hundred screens.</p>
-        </div>
+      <div class="cell reveal">
+        <span class="clabel">Systems, Not Screens</span>
+        <h3>One source of truth. Components that survive contact with a real team and scale past a hundred screens.</h3>
       </div>
-      <div class="principle reveal">
-        <div class="k">03 / Motion</div>
-        <div>
-          <div class="v">Motion with <em>meaning</em></div>
-          <p class="d">Motion is not garnish. It guides attention, sets rhythm, and makes a product feel alive and responsive under your thumb instead of static and dead.</p>
-        </div>
+      <div class="cell reveal">
+        <span class="clabel">Motion With Meaning</span>
+        <h3>Motion is not garnish. It guides attention, sets rhythm, and makes a product feel alive under your thumb.</h3>
       </div>
-      <div class="principle reveal">
-        <div class="k">04 / Ship</div>
-        <div>
-          <div class="v">Ship, then <em>sharpen</em></div>
-          <p class="d">Design that never ships is a moodboard. I work shoulder to shoulder with engineering so the thing goes live, gets measured, and keeps getting better.</p>
-        </div>
+      <div class="cell reveal">
+        <span class="clabel">Ship, Then Sharpen</span>
+        <h3>Design that never ships is a moodboard. I work close to engineering so the thing goes live and keeps improving.</h3>
       </div>
     </div>
   </section>
 
-  <!-- SERVICES (sticky word + overlapping panel) -->
+  <!-- SERVICES (list restored, image trail enabled) -->
   <section class="services" id="services">
-    <div class="services-sticky"><div class="services-word">SERVICES</div></div>
-    <div class="services-panel">
-      <div class="services-head">
-        <h2 class="h3">What I bring to the table</h2>
-        <span class="meta accent num">SIX DISCIPLINES</span>
+    <div class="band-title">
+      <h2 class="h2 reveal">What I Do</h2>
+      <span class="idx num reveal">SIX DISCIPLINES</span>
+    </div>
+    <div class="svc">
+      <div class="svc-row reveal">
+        <div class="svc-name">Brand Identity</div>
+        <p class="svc-desc">Logos, type systems, colour, and the voice that holds it all together. Identities built to outlast a trend cycle.</p>
+        <div class="svc-meta">Naming / Marks / Guidelines</div>
       </div>
-      <div class="svc">
-        <div class="svc-row">
-          <div class="svc-name">Brand Identity</div>
-          <p class="svc-desc">Logos, type systems, colour, and the voice that holds it all together. Identities built to outlast a trend cycle, not chase one.</p>
-          <div class="svc-meta">Naming / Marks / Guidelines</div>
-        </div>
-        <div class="svc-row">
-          <div class="svc-name">Product Design</div>
-          <p class="svc-desc">End to end UI and UX for web and mobile. Flows that feel obvious and interfaces that never make people stop and think twice.</p>
-          <div class="svc-meta">UI / UX / Flows</div>
-        </div>
-        <div class="svc-row">
-          <div class="svc-name">User Research</div>
-          <p class="svc-desc">Interviews, usability testing, and honest synthesis. I find where the product hurts long before it ever reaches your users.</p>
-          <div class="svc-meta">Interviews / Testing</div>
-        </div>
-        <div class="svc-row">
-          <div class="svc-name">Design Systems</div>
-          <p class="svc-desc">Tokens, components, and documentation that let a whole team move fast without breaking the look or the underlying logic.</p>
-          <div class="svc-meta">Tokens / Components</div>
-        </div>
-        <div class="svc-row">
-          <div class="svc-name">Prototyping</div>
-          <p class="svc-desc">High fidelity, clickable, and close to real. We test the feel before a single line of production code ever gets written.</p>
-          <div class="svc-meta">Figma / Code</div>
-        </div>
-        <div class="svc-row">
-          <div class="svc-name">Motion & Interaction</div>
-          <p class="svc-desc">Scroll choreography, micro interactions, and transitions that turn a flat screen into something people actually remember.</p>
-          <div class="svc-meta">GSAP / WebGL</div>
-        </div>
+      <div class="svc-row reveal">
+        <div class="svc-name">Product Design</div>
+        <p class="svc-desc">End to end UI and UX for web and mobile. Flows that feel obvious and interfaces that never make people think twice.</p>
+        <div class="svc-meta">UI / UX / Flows</div>
+      </div>
+      <div class="svc-row reveal">
+        <div class="svc-name">User Research</div>
+        <p class="svc-desc">Interviews, usability testing, and honest synthesis. I find where the product hurts before it reaches your users.</p>
+        <div class="svc-meta">Interviews / Testing</div>
+      </div>
+      <div class="svc-row reveal">
+        <div class="svc-name">Design Systems</div>
+        <p class="svc-desc">Tokens, components, and documentation that let a whole team move fast without breaking the look or the logic.</p>
+        <div class="svc-meta">Tokens / Components</div>
+      </div>
+      <div class="svc-row reveal">
+        <div class="svc-name">Prototyping</div>
+        <p class="svc-desc">High fidelity, clickable, and close to real. We test the feel before a single line of production code gets written.</p>
+        <div class="svc-meta">Figma / Code</div>
+      </div>
+      <div class="svc-row reveal">
+        <div class="svc-name">Motion & Interaction</div>
+        <p class="svc-desc">Scroll choreography, micro interactions, and transitions that turn a flat screen into something worth remembering.</p>
+        <div class="svc-meta">GSAP / WebGL</div>
       </div>
     </div>
   </section>
 
-  <!-- WORK -->
+  <!-- WORK (animated cards) -->
   <section class="work" id="work">
-    <div class="work-head">
+    <div class="band-title">
       <h2 class="h2 reveal">Selected Work</h2>
-      <span class="meta accent num reveal">FOUR OF MANY</span>
+      <span class="idx num reveal">FOUR OF MANY</span>
     </div>
 
     <div class="work-flow">
 
-      <article class="proj reveal">
+      <article class="proj">
         <div class="proj-media m-xl"><img data-media="p1" alt="Northbound"></div>
         <div class="proj-cap">
           <div class="proj-name">Northbound</div>
           <div class="proj-tags"><span>Product</span><span>UI</span><span>Design System</span></div>
         </div>
-        <p class="proj-note">A fintech app rebuilt from the ground up. Onboarding time cut in half and a component library that now powers every screen in the product.</p>
+        <p class="proj-note">A fintech app rebuilt from the ground up. Onboarding time cut in half and a component library that now powers every screen.</p>
       </article>
 
       <div class="row-2">
-        <article class="proj reveal" style="flex:1.5;min-width:280px">
+        <article class="proj" style="flex:1.5;min-width:280px">
           <div class="proj-media m-a"><img data-media="p3" alt="Aurel"></div>
           <div class="proj-cap">
-            <div class="proj-name" style="font-size:clamp(44px,6vw,104px)">Aurel</div>
+            <div class="proj-name" style="font-size:clamp(44px,6vw,100px)">Aurel</div>
             <div class="proj-tags"><span>Ecommerce</span><span>Art Direction</span></div>
           </div>
           <p class="proj-note">A beauty label that wanted less noise and more confidence. Storefront, campaign art, and a checkout that quietly converts.</p>
         </article>
-        <article class="proj reveal" style="flex:1;min-width:240px;margin-top:clamp(40px,8vh,120px)">
+        <article class="proj" style="flex:1;min-width:240px;margin-top:clamp(40px,8vh,120px)">
           <div class="proj-media m-b"><img data-media="p4" alt="Signal"></div>
           <div class="proj-cap">
-            <div class="proj-name" style="font-size:clamp(44px,6vw,104px)">Signal</div>
+            <div class="proj-name" style="font-size:clamp(44px,6vw,100px)">Signal</div>
             <div class="proj-tags"><span>Research</span><span>SaaS</span></div>
           </div>
           <p class="proj-note">A data heavy dashboard made readable at a glance. Weeks of research turned into a screen people enjoy opening.</p>
         </article>
       </div>
 
-      <article class="proj reveal">
-        <div class="proj-media m-video">
-          <video data-media-video="feral" muted loop playsinline autoplay></video>
-        </div>
+      <article class="proj">
+        <div class="proj-media m-video"><video data-media-video="feral" muted loop playsinline autoplay></video></div>
         <div class="proj-cap">
           <div class="proj-name">Feral</div>
           <div class="proj-tags"><span>Brand</span><span>Motion</span><span>Web</span></div>
@@ -372,9 +330,9 @@
 
   <!-- STATS -->
   <section class="stats" id="stats">
-    <div class="stats-head">
+    <div class="band-title">
       <h2 class="h2 reveal">By The Numbers</h2>
-      <span class="meta accent num reveal">MEASURED, NOT GUESSED</span>
+      <span class="idx num reveal">MEASURED, NOT GUESSED</span>
     </div>
     <div class="stat-grid">
       <div class="reveal"><div class="stat-fig num" data-count="3" data-suffix="+">0</div><div class="stat-label">Years designing products that ship</div></div>
@@ -386,42 +344,9 @@
     </div>
   </section>
 
-  <!-- TESTIMONIALS -->
-  <section class="testi" id="testi">
-    <svg class="deco spin" style="right:14vw;top:6vh;width:76px;height:76px" viewBox="0 0 100 100" aria-hidden="true">
-      <ellipse cx="50" cy="30" rx="40" ry="14" fill="none" stroke="currentColor" stroke-width="1.5"/>
-      <ellipse cx="50" cy="50" rx="40" ry="14" fill="none" stroke="currentColor" stroke-width="1.5"/>
-      <ellipse cx="50" cy="70" rx="40" ry="14" fill="none" stroke="currentColor" stroke-width="1.5"/>
-    </svg>
-    <div class="testi-head"><h2 class="h2 reveal">Kind Words</h2></div>
-    <div class="testi-list">
-      <div class="quote reveal">
-        <div>
-          <div class="who">Maya Okafor</div>
-          <div class="role">Founder, Northbound</div>
-        </div>
-        <blockquote>He treated our product like it was already his. We shipped faster, argued less, and <b>the numbers moved.</b></blockquote>
-      </div>
-      <div class="quote reveal">
-        <div>
-          <div class="who">Liam Verhoeven</div>
-          <div class="role">Head of Product, Signal</div>
-        </div>
-        <blockquote>Rare to find a designer who <b>speaks engineering.</b> Nothing got lost between the file and the build.</blockquote>
-      </div>
-      <div class="quote reveal">
-        <div>
-          <div class="who">Sara Nassar</div>
-          <div class="role">Creative Lead, Aurel</div>
-        </div>
-        <blockquote>The work looks loud but every decision is quiet and deliberate. <b>That is the hard part,</b> and he makes it look easy.</blockquote>
-      </div>
-    </div>
-  </section>
-
   <!-- CONTACT -->
   <section class="contact" id="contact">
-    <h2 class="contact-huge">LET'S<br>MAKE<br><a href="#form">SOMETHING<span class="accent">.</span></a></h2>
+    <h2 class="contact-huge">LET'S MAKE <a href="#form">SOMETHING<span class="accent">.</span></a></h2>
 
     <div class="contact-grid" id="form">
       <form id="contactForm" novalidate>
@@ -434,7 +359,7 @@
       </form>
 
       <div class="contact-side">
-        <div class="body">Prefer to skip the form and go straight to the source. New work, collaborations, and loud ideas are all welcome.</div>
+        <div class="body">Prefer to skip the form and go straight to the source. New work, collaborations, and loud ideas all welcome.</div>
         <div>
           <div class="contact-line"><div class="k">Email</div><a class="v" href="mailto:work.faisalamin@gmail.com">WORK.FAISALAMIN@GMAIL.COM</a></div>
           <div class="contact-line"><div class="k">Phone</div><a class="v" href="tel:+920000000000">+92 000 000 0000</a></div>
@@ -447,11 +372,11 @@
 </main>
 
 <footer>
-  <svg class="deco" style="left:40vw;top:14%;width:80px;height:80px;color:var(--accent)" viewBox="0 0 100 100" aria-hidden="true">
+  <svg class="deco" style="right:8vw;top:16%;width:78px;height:78px;color:var(--accent)" viewBox="0 0 100 100" aria-hidden="true">
     <rect x="16" y="16" width="52" height="52" fill="none" stroke="currentColor" stroke-width="1.5"/>
     <rect x="34" y="34" width="52" height="52" fill="none" stroke="currentColor" stroke-width="1.5"/>
   </svg>
-  <div class="foot-huge">FAISAL</div>
+  <div class="foot-name">FAISAL AMIN</div>
   <a class="foot-mail" href="mailto:work.faisalamin@gmail.com">WORK.FAISALAMIN@GMAIL.COM</a>
   <div class="foot-grid">
     <div class="foot-col">
@@ -523,22 +448,30 @@
     });
   });
 
-  /* ---- reveals + parallax ---- */
+  /* ---- reveals + parallax + animated work cards ---- */
   if(window.gsap && window.ScrollTrigger && !reduce){
     gsap.registerPlugin(ScrollTrigger);
     gsap.utils.toArray(".reveal").forEach(function(el){
       gsap.to(el,{opacity:1,y:0,duration:.9,ease:"power3.out",scrollTrigger:{trigger:el,start:"top 90%"}});
     });
-    gsap.to(".hero-media img",{yPercent:16,ease:"none",scrollTrigger:{trigger:".hero",start:"top top",end:"bottom top",scrub:true}});
-    gsap.utils.toArray(".proj-media").forEach(function(f){
-      var m=f.querySelector("img,video"); if(!m) return;
-      gsap.fromTo(m,{yPercent:-6},{yPercent:6,ease:"none",scrollTrigger:{trigger:f,start:"top bottom",end:"bottom top",scrub:true}});
+    gsap.to(".hero-figure img",{yPercent:14,ease:"none",scrollTrigger:{trigger:".hero",start:"top top",end:"bottom top",scrub:true}});
+
+    /* each work card: image wipes up, scales in, name rises */
+    gsap.utils.toArray(".proj").forEach(function(p){
+      var media=p.querySelector(".proj-media");
+      var inner=media?media.querySelector("img,video"):null;
+      var name=p.querySelector(".proj-name");
+      var tl=gsap.timeline({scrollTrigger:{trigger:p,start:"top 80%"}});
+      if(media) tl.fromTo(media,{clipPath:"inset(100% 0 0 0)"},{clipPath:"inset(0% 0 0 0)",duration:1.05,ease:"power3.out"},0);
+      if(inner) tl.fromTo(inner,{scale:1.25},{scale:1,duration:1.2,ease:"power3.out"},0);
+      if(name) tl.from(name,{yPercent:70,opacity:0,duration:.8,ease:"power3.out"},0.15);
     });
   } else {
     document.querySelectorAll(".reveal").forEach(function(el){el.style.opacity=1;el.style.transform="none";});
+    document.querySelectorAll(".proj-media").forEach(function(el){el.style.clipPath="none";});
   }
 
-  /* ---- number scramble: slower, calmer random mix then settle ---- */
+  /* ---- number scramble: slow, calm random mix ---- */
   function scramble(el){
     var target = parseInt(el.getAttribute("data-count"),10)||0;
     var suffix = el.getAttribute("data-suffix")||"";
@@ -548,19 +481,16 @@
       var t = Math.min((now-start)/dur,1);
       var eased = 1-Math.pow(1-t,3);
       if(t<1){
-        if(now-lastTick > 85){            /* throttle the mixing so it is not jittery */
+        if(now-lastTick > 85){
           lastTick = now;
           var lock = Math.floor(eased*digits);
-          var fixed = String(target).slice(0,lock);
-          var rnd="";
+          var fixed = String(target).slice(0,lock), rnd="";
           for(var i=lock;i<digits;i++){ rnd += Math.floor(Math.random()*10); }
           cache = (fixed + rnd).slice(0,digits);
         }
         el.textContent = cache + suffix;
         requestAnimationFrame(frame);
-      } else {
-        el.textContent = String(target) + suffix;
-      }
+      } else { el.textContent = String(target) + suffix; }
     }
     requestAnimationFrame(frame);
   }
@@ -577,51 +507,72 @@
     });
   }
 
-  /* ---- custom cursor: grid block everywhere, image trail only in hero ---- */
+  /* ---- cursor: filled square everywhere; image trail in hero + services ---- */
   var cursor = document.getElementById("cursor");
-  var hero = document.getElementById("hero");
   var trail = (M.trail && M.trail.length) ? M.trail : [];
   if(cursor && !reduce){
     var cx=innerWidth/2, cy=innerHeight/2, tx=cx, ty=cy;
     window.addEventListener("mousemove",function(e){ tx=e.clientX; ty=e.clientY; });
     (function loop(){ cx+=(tx-cx)*.22; cy+=(ty-cy)*.22; cursor.style.transform="translate("+cx+"px,"+cy+"px) translate(-50%,-50%)"; requestAnimationFrame(loop); })();
 
-    /* interactive -> "hot" grid; entering hero -> accent dot */
     document.addEventListener("mouseover",function(e){
-      if(e.target.closest("a,button,input,textarea")) cursor.classList.add("hot");
-      else cursor.classList.remove("hot");
+      cursor.classList.toggle("hot", !!e.target.closest("a,button,input,textarea"));
     });
-    if(hero){
-      hero.addEventListener("mouseenter",function(){cursor.classList.add("hero");});
-      hero.addEventListener("mouseleave",function(){cursor.classList.remove("hero");});
 
-      /* image trail: hero only, never over nav / buttons; sizes grow small -> big and vary rapidly */
-      if(trail.length){
-        var last=0, idx=0, lastX=0, lastY=0;
-        hero.addEventListener("mousemove",function(e){
-          if(e.target.closest("a,button,[data-no-trail]")) return;   /* no images over the CTA / links */
-          var now=performance.now();
-          var dist=Math.hypot(e.clientX-lastX,e.clientY-lastY);
-          if(now-last<40 || dist<26) return;
-          last=now; lastX=e.clientX; lastY=e.clientY;
-          var w = 70 + Math.random()*260;               /* random size, small to big */
-          var h = w*1.25;
-          var img=document.createElement("img");
-          img.className="trail-img"; img.src=trail[idx%trail.length]; idx++;
-          img.style.width=w+"px"; img.style.height=h+"px";
-          img.style.left=e.clientX+"px"; img.style.top=e.clientY+"px";
-          document.body.appendChild(img);
-          var rot=(Math.random()*18-9);
-          img.animate([
-            {transform:"translate(-50%,-50%) scale(.08) rotate("+rot+"deg)",opacity:0},
-            {transform:"translate(-50%,-50%) scale(.5) rotate("+rot+"deg)",opacity:1,offset:.18},
-            {transform:"translate(-50%,-56%) scale(1) rotate("+rot+"deg)",opacity:1,offset:.7},
-            {transform:"translate(-50%,-64%) scale(1.02) rotate("+rot+"deg)",opacity:0}
-          ],{duration:820,easing:"cubic-bezier(.2,.8,.2,1)"}).onfinish=function(){img.remove();};
-        });
-      }
+    /* white square over dark sections */
+    document.querySelectorAll(".stats, footer").forEach(function(sec){
+      sec.addEventListener("mouseenter",function(){cursor.classList.add("on-dark");});
+      sec.addEventListener("mouseleave",function(){cursor.classList.remove("on-dark");});
+    });
+
+    /* image trail: hero + services only, hide the square there, never over links / buttons */
+    function attachTrail(sec){
+      if(!sec) return;
+      sec.addEventListener("mouseenter",function(){cursor.classList.add("hide");});
+      sec.addEventListener("mouseleave",function(){cursor.classList.remove("hide");});
+      if(!trail.length) return;
+      var last=0, idx=0, lastX=0, lastY=0;
+      sec.addEventListener("mousemove",function(e){
+        if(e.target.closest("a,button,[data-no-trail]")) return;
+        var now=performance.now(), dist=Math.hypot(e.clientX-lastX,e.clientY-lastY);
+        if(now-last<40 || dist<26) return;
+        last=now; lastX=e.clientX; lastY=e.clientY;
+        var w = 70 + Math.random()*260, h = w*1.25;
+        var img=document.createElement("img");
+        img.className="trail-img"; img.src=trail[idx%trail.length]; idx++;
+        img.style.width=w+"px"; img.style.height=h+"px";
+        img.style.left=e.clientX+"px"; img.style.top=e.clientY+"px";
+        document.body.appendChild(img);
+        var rot=(Math.random()*18-9);
+        img.animate([
+          {transform:"translate(-50%,-50%) scale(.08) rotate("+rot+"deg)",opacity:0},
+          {transform:"translate(-50%,-50%) scale(.5) rotate("+rot+"deg)",opacity:1,offset:.18},
+          {transform:"translate(-50%,-56%) scale(1) rotate("+rot+"deg)",opacity:1,offset:.7},
+          {transform:"translate(-50%,-64%) scale(1.02) rotate("+rot+"deg)",opacity:0}
+        ],{duration:820,easing:"cubic-bezier(.2,.8,.2,1)"}).onfinish=function(){img.remove();};
+      });
     }
+    attachTrail(document.getElementById("hero"));
+    attachTrail(document.getElementById("services"));
   }
+
+  /* ---- footer: scale name + email to fill the full width ---- */
+  function fitLine(el, maxPx){
+    if(!el) return;
+    var footer = el.closest("footer"); if(!footer) return;
+    var avail = footer.clientWidth - 40;               /* minus the 20px gutters */
+    el.style.whiteSpace = "nowrap";
+    el.style.fontSize = "200px";
+    var w = el.scrollWidth || 1;
+    el.style.fontSize = Math.min(maxPx, 200 * avail / w) + "px";
+  }
+  function fitFooter(){
+    fitLine(document.querySelector(".foot-name"), 460);
+    fitLine(document.querySelector(".foot-mail"), 260);
+  }
+  if(document.fonts && document.fonts.ready){ document.fonts.ready.then(fitFooter); } else { fitFooter(); }
+  window.addEventListener("resize", fitFooter);
+  setTimeout(fitFooter, 400);
 
   /* ---- contact form ---- */
   var form=document.getElementById("contactForm");
