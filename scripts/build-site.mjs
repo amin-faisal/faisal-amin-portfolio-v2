@@ -115,6 +115,11 @@ async function main() {
   await mkdir(p('dist'), { recursive: true })
   await writeFile(p('dist/index.html'), html, 'utf8')
 
+  // also emit to docs/ — this is what GitHub Pages serves (main branch, /docs)
+  await mkdir(p('docs'), { recursive: true })
+  await writeFile(p('docs/index.html'), html, 'utf8')
+  await writeFile(p('docs/.nojekyll'), '', 'utf8')
+
   const bytes = Buffer.byteLength(html, 'utf8')
   console.log(`dist/index.html written: ${(bytes / 1024 / 1024).toFixed(2)} MB`)
   console.log(`video: ${(media.feral.length / 1024 / 1024).toFixed(2)} MB (base64)`)
